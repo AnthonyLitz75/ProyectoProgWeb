@@ -1,0 +1,163 @@
+
+.admin-receipt-backdrop[hidden] {
+    display: none !important;
+}
+
+.admin-receipt-modal {
+    background: var(--color-white);
+    border-radius: var(--radius-card);
+    max-width: 480px;
+    width: 100%;
+    padding: 26px 28px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    border: 1px solid #e6d8c8;
+}
+
+.admin-receipt-paper {
+    font-family: var(--font-admin-sans);
+    color: var(--color-ink-deep);
+}
+
+.receipt-brand-head {
+    text-align: center;
+    border-bottom: 1.5px dashed var(--color-sand);
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+}
+
+.receipt-brand-head h3 {
+    font-family: var(--font-admin-serif);
+    font-size: 1.05rem;
+    margin: 6px 0 4px;
+    color: var(--color-ink);
+}
+
+.receipt-brand-head p {
+    font-size: 0.74rem;
+    color: var(--color-ink-soft);
+    margin: 0 0 10px;
+}
+
+.receipt-doc-box {
+    display: inline-block;
+    border: 1.5px solid var(--color-ink);
+    border-radius: var(--radius-md);
+    padding: 6px 16px;
+    background: var(--color-cream-tint);
+}
+
+.receipt-doc-box strong {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--color-brand-primary);
+}
+
+.receipt-doc-box span {
+    font-family: var(--font-mono);
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--color-ink-deep);
+}
+
+.receipt-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 12px;
+    font-size: 0.78rem;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--color-border-warm);
+}
+
+.receipt-meta-grid span {
+    color: var(--color-taupe);
+}
+
+.receipt-items-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    margin-bottom: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.receipt-items-table th {
+    text-align: left;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+    border-bottom: 1px solid var(--color-border-warm);
+    padding: 6px 4px;
+}
+
+.receipt-items-table td {
+    padding: 7px 4px;
+    border-bottom: 1px dashed #efe6dc;
+}
+
+.receipt-totals-box {
+    background: var(--color-cream-tint);
+    border-radius: var(--radius-lg);
+    padding: 12px 14px;
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.receipt-tot-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 3px 0;
+}
+
+.receipt-tot-final {
+    border-top: 1.5px solid #d8c8b8;
+    margin-top: 6px;
+    padding-top: 8px;
+    font-size: 0.96rem;
+    color: var(--color-brand-primary);
+    font-family: var(--font-mono);
+}
+
+.receipt-thanks-foot {
+    text-align: center;
+    font-size: 0.75rem;
+    font-style: italic;
+    color: var(--color-ink-soft);
+    margin: 14px 0 6px;
+}
+
+
+.admin-receipt-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #eee4da;
+}
+
+html[data-theme="dark"] .admin-coupon-item {
+    background: var(--color-dark-card);
+    border-color: var(--color-dark-surface-alt);
+}
+
+html[data-theme="dark"] .admin-coupon-create-row input,
+html[data-theme="dark"] .admin-coupon-create-row select {
+    background: #161111;
+    border-color: var(--color-dark-border);
+    color: var(--color-border-cream);
+}
+
+@media (max-width: 720px) {
+    .admin-coupon-create-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   CHAT BOX EN VIVO EN EL PANEL DE ADMINISTRACIÓN
+   ========================================================================== */
+.admin-livechat-card {
+    border-top: 4px solid var(--color-brand-primary);
+}

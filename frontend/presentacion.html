@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presentación Avance 3 | El Intipalka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #221114;
+      --wine-deep: #3B2225;
+      --wine-primary: #85182A;
+      --gold: #E5B382;
+      --gold-strong: #C5A059;
+      --cream: #FAF6F2;
+      --white: #FFFFFF;
+      --green-ok: #1F6E43;
+      --text-main: #2B1619;
+      --text-muted: #6E5659;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top, #3B2225 0%, #190C0E 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Barra superior de herramientas y descarga */
+    .pres-topbar {
+      background: rgba(25, 12, 14, 0.95);
+      border-bottom: 2px solid rgba(229, 179, 130, 0.35);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      z-index: 100;
+    }
+
+    .pres-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--cream);
+    }
+
+    .pres-brand img {
+      width: 34px;
+      height: 34px;
+    }
+
+    .pres-brand h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+    }
+
+    .pres-brand span {
+      font-size: 0.8rem;
+      background: var(--wine-primary);
+      color: #fff;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .pres-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-pres {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid rgba(229, 179, 130, 0.4);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--cream);
+      transition: all 0.2s ease;
+    }
+
+    .btn-pres:hover {
+      background: rgba(229, 179, 130, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .btn-pres--download {
+      background: linear-gradient(135deg, #1F6E43 0%, #155231 100%);
+      border-color: #4AD688;
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(31, 110, 67, 0.45);
+      font-size: 0.9rem;
+      padding: 0.6rem 1.15rem;
+    }
+
+    .btn-pres--download:hover {
+      background: linear-gradient(135deg, #258550 0%, #1A633B 100%);
+      box-shadow: 0 6px 18px rgba(31, 110, 67, 0.65);
+    }
+
+    .btn-pres--gold {
+      background: var(--gold);
+      color: #2B1619;
+      border-color: var(--gold);
+    }
+
+    .btn-pres--gold:hover {
+      background: #f0c396;
+    }
+
+    /* Escenario de diapositivas */
+    .pres-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem 1.5rem;
+      position: relative;
+    }
+
+    .slide-viewport {
+      width: 100%;
+      max-width: 1220px;
+      min-height: 620px;
+      background: var(--cream);
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      border: 2px solid var(--gold-strong);
+      overflow: hidden;
+      display: none;
+      flex-direction: column;
+      animation: fadeSlide 0.35s ease;
+    }
+
+    .slide-viewport.is-active {
+      display: flex;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cabecera de cada diapositiva */
+    .slide-header {
+      background: linear-gradient(135deg, #3B2225 0%, #591522 100%);
+      padding: 1.35rem 2.2rem;
+      border-bottom: 4px solid var(--gold-strong);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .slide-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+
+    .slide-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.05rem;
+      color: #FFFFFF;
+      line-height: 1.15;
+    }
+
+    .slide-subtitle {
+      font-size: 0.95rem;
+      color: #F2E3D5;
+      margin-top: 0.2rem;
+    }
+
+    .slide-num-pill {
+      background: rgba(229, 179, 130, 0.16);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Cuerpo en 2 columnas */
+    .slide-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 1.5rem;
+      padding: 1.6rem 2.2rem;
+      align-items: stretch;
+    }
+
+    .slide-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .slide-card {
+      background: #FFFFFF;
+      border: 1.5px solid #E6D5C3;
+      border-radius: 14px;
+      padding: 1.35rem 1.5rem;
+      box-shadow: 0 6px 20px rgba(59, 34, 37, 0.06);
+      flex: 1;
+    }
+
+    .slide-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .slide-list li {
+      position: relative;
+      padding-left: 1.6rem;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+
+    .slide-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--wine-primary);
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .slide-list strong {
+      color: var(--wine-primary);
+    }
+
+    /* Caja de código técnico */
+    .slide-codebox {
+      background: #231215;
+      border: 1.5px solid var(--gold-strong);
+      border-radius: 12px;
+      padding: 0.9rem 1.2rem;
+      color: #FAF6F2;
+    }
+
+    .slide-codebox-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .slide-codebox code {
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 0.84rem;
+      color: #F7E8D8;
+      display: block;
+      line-height: 1.45;
+    }
+
+    /* Columna derecha con imágenes */
+    .slide-right {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .slide-img-grid {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 0.85rem;
+      flex: 1;
+    }
+
+    .slide-img-wrap {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--wine-primary);
+      box-shadow: 0 8px 20px rgba(59, 34, 37, 0.14);
+      background: #2B1619;
+      min-height: 185px;
+    }
+
+    .slide-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slide-img-tag {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: rgba(35, 18, 21, 0.88);
+      color: var(--gold);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid rgba(229, 179, 130, 0.4);
+    }
+
+    .slide-caption-pill {
+      background: var(--wine-primary);
+      color: #FFFFFF;
+      text-align: center;
+      padding: 0.55rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Caja de Guion del Expositor */
+    .speaker-notes {
+      width: 100%;
+      max-width: 1220px;
+      margin-top: 0.9rem;
+      background: rgba(255, 255, 255, 0.95);
+      border-left: 5px solid var(--gold-strong);
+      border-radius: 10px;
+      padding: 0.95rem 1.35rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      display: block;
+    }
+
+    .speaker-notes.is-hidden {
+      display: none;
+    }
+
+    .speaker-notes-header {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--wine-primary);
+      margin-bottom: 0.3rem;
+    }
+
+    .speaker-notes p {
+      font-size: 0.92rem;
+      color: #2B1619;
+      line-height: 1.5;
+    }
+
+    /* Controles inferiores de navegación */
+    .pres-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: var(--wine-primary);
+      color: #FFFFFF;
+      border: 1px solid var(--gold);
+      padding: 0.6rem 1.25rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: #a31d33;
+      transform: translateY(-1px);
+    }
+
+    .dots-bar {
+      display: flex;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .dot-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--cream);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .dot-btn.is-active {
+      background: var(--gold);
+      color: #2B1619;
+    }
+
+    @media (max-width: 960px) {
+      .slide-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .pres-topbar,
+      .pres-controls,
+      .speaker-notes {
+        display: none !important;
+      }
+      .pres-stage {
+        padding: 0;
+        display: block;
+      }
+      .slide-viewport {
+        display: flex !important;
+        page-break-after: always;
+        break-after: page;
+        box-shadow: none;
+        margin: 0 auto 1rem;
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR CON BOTÓN DE DESCARGA DIRECTA DEL PPTX -->
+  <header class="pres-topbar">
+    <div class="pres-brand">
+      <img src="assets/icons/logo-intipalka.svg" alt="Logo El Intipalka" />
+      <h1>El Intipalka — Presentación Avance 3</h1>
+      <span>8 Diapositivas con Imágenes</span>
+    </div>
+
+    <div class="pres-actions">
+      <!-- Botón para exportar o imprimir todas las diapositivas en PDF -->
+      <button type="button" id="printSlidesBtn" class="btn-pres btn-pres--download">
+        🖨️ Imprimir / Guardar PDF
+      </button>
+      <button type="button" class="btn-pres btn-pres--gold" id="toggleNotesBtn">
+        🎙️ Ocultar/Ver Guion
+      </button>
+      <button type="button" class="btn-pres" id="fullscreenBtn">
+        ⛶ Pantalla Completa
+      </button>
+      <a href="index.html" target="_blank" class="btn-pres">🏠 Web Inicio</a>
+      <a href="menu.html" target="_blank" class="btn-pres">🍽️ Carta</a>
+      <a href="admin.html" target="_blank" class="btn-pres">⚙️ Panel Admin</a>
+    </div>
+  </header>
+
+  <!-- ESCENARIO PRINCIPAL -->
+  <main class="pres-stage">
+
+    <!-- DIAPOSITIVA 1: PORTADA -->
+    <section class="slide-viewport is-active" data-notes="Buenos días/tardes profesor y compañeros. Hoy presentamos el Avance 3 de nuestra plataforma web gastronómica y enoturística El Intipalka. En esta etapa implementamos toda la interactividad con JavaScript nativo, cumpliendo los tres requisitos solicitados —menú interactivo, carrusel automático y validación de formulario— e incorporando como valor agregado un carrito con personalizador de platos, seguimiento de pedido en vivo y un Panel de Administrador completo.">
+      <div class="slide-header">
+        <div>
+          <span class="slide-badge">AVANCE 3 · PROGRAMACIÓN WEB</span>
+          <h2 class="slide-title">EL INTIPALKA — RESTAURANTE &amp; BODEGA</h2>
+          <p class="slide-subtitle">Interactividad con JavaScript, Manipulación del DOM y Panel de Administrador</p>
+        </div>
+        <span class="slide-num-pill">Diapositiva 1 / 8</span>
+      </div>
+      <div class="slide-body">
+        <div class="slide-left">
+          <div class="slide-card">
+            <ul class="slide-list">
+              <li><strong>Proyecto:</strong> Plataforma Web Gastronómica y Enoturística inspirada en el Valle de Ica.</li>
+              <li><strong>Requisitos Etapa 3 cumplidos al 100%:</strong> Menú interactivo (mostrar/ocultar secciones), Carrusel de imágenes automático y Validación del formulario de contacto.</li>
+              <li><strong>Manipulación Nativa del DOM:</strong> Uso explícito de <code>createElement()</code>, <code>appendChild()</code> y <code>removeChild()</code>.</li>
+              <li><strong>Valor Agregado:</strong> Personalizador de platos, Métodos de Pago (Efectivo, Tarjeta, Yape/Plin), Seguimiento en Tiempo Real y <strong>Panel de Administrador (<code>admin.html</code>)</strong>.</li>
+            </ul>
+          </div>
+          <div class="slide-codebox">
+            <div class="slide-codebox-title">💻 Arquitectura Modular JavaScript (ES6+)</div>
+            <code>js/core/* + js/pages/home.js | js/features/menu/* + js/pages/menu.js | js/features/admin/* + js/pages/admin.js</code>
+          </div>
+        </div>
+        <div class="slide-right">
+          <div class="slide-img-grid">
+            <div class="slide-img-wrap">
+              <img src="assets/images/Intapalka.jpg" alt="Restaurante El Intipalka" />
+              <span class="slide-img-tag">🏛️ Restaurante &amp; Viñedos El Intipalka</span>
+            </div>
+            <div class="slide-img-wrap">
+              <img src="assets/images/bodegass.jpg" alt="Bodegas de Vino" />
+              <span class="slide-img-tag">🍷 Bodega y Tradición Vitivinícola en Ica</span>
+            </div>
+          </div>
+          <div class="slide-caption-pill">📸 Plataforma Web Completa: Cliente (index.html / menu.html) + Administrador (admin.html)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 2: MENÚ INTERACTIVO -->
+    <section class="slide-viewport" data-notes="Para el primer requisito obligatorio de la Etapa 3 (Menú interactivo: mostrar y ocultar secciones), programamos en js/menu.js un sistema de filtrado instantáneo que muestra u oculta las categorías de la carta (Entradas, Platos Fuertes, Postres y Favoritos) sin recargar la página. Además, en el Panel Administrador los botones del menú lateral alternan dinámicamente entre las 4 secciones administrativas usando data-tab y classList.toggle.">
+      <div class="slide-header">
+        <div>
+          <span class="slide-badge">REQUISITO 1 · ETAPA 3</span>
+          <h2 class="slide-title">1. Menú Interactivo: Mostrar y Ocultar Secciones</h2>
+          <p class="slide-subtitle">Filtrado dinámico de categorías sin recargar la página (menu.html y admin.html)</p>
+        </div>
+        <span class="slide-num-pill">Diapositiva 2 / 8</span>
+      </div>
+      <div class="slide-body">
+        <div class="slide-left">
+          <div class="slide-card">
+            <ul class="slide-list">
+              <li><strong>Filtros de Categoría en la Carta:</strong> Botones interactivos (<em>Todos, Entradas, Platos Fuertes, Postres y ❤️ Mis Favoritos</em>) que muestran y ocultan secciones dinámicamente.</li>
+              <li><strong>Buscador en Tiempo Real + Ordenamiento:</strong> Filtra platos por nombre o ingrediente mientras el usuario escribe y ordena por precio de menor a mayor o viceversa.</li>
+              <li><strong>Navegación por Pestañas en <code>admin.html</code>:</strong> Menú lateral con atributos <code>data-tab</code> que muestra la sección activa y oculta las demás sin recargar la página.</li>
+              <li><strong>Menú Hamburguesa Adaptable:</strong> Apertura y cierre animado en móviles y tablets con bloqueo de scroll.</li>
+            </ul>
+          </div>
+          <div class="slide-codebox">
+            <div class="slide-codebox-title">💻 Código Clave en js/features/menu/menu-catalog.js y js/features/admin/admin-auth.js</div>
+            <code>catSection.hidden = (visibleInCat === 0); // Oculta secciones vacías<br/>sec.classList.toggle('is-visible', sec.id === 'tab-' + targetTab);</code>
+          </div>
+        </div>
+        <div class="slide-right">
+          <div class="slide-img-grid">
+            <div class="slide-img-wrap">
+              <img src="assets/images/cevichee.jpg" alt="Ceviche Clásico" />
+              <span class="slide-img-tag">🥗 Categoría Entradas — Ceviche Clásico</span>
+            </div>
+            <div class="slide-img-wrap">
+              <img src="assets/images/paella.jpg" alt="Paella Marina al Pisco" />
+              <span class="slide-img-tag">🍲 Categoría Platos Fuertes — Paella Marina</span>
+            </div>
+          </div>
+          <div class="slide-caption-pill">📸 Filtrado instantáneo por categoría, búsqueda y favoritos en menu.html</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 3: CARRUSEL AUTOMÁTICO -->
+    <section class="slide-viewport" data-notes="Para el segundo requisito (Carrusel de imágenes automático), desarrollamos en js/main.js un slider principal de 4 diapositivas en el Hero de index.html que avanza automáticamente cada 5 segundos usando setInterval. Incluye controles manuales con flechas, indicadores inferiores, soporte táctil en móviles y pausa inteligente cuando el usuario coloca el cursor encima.">
+      <div class="slide-header">
+        <div>
+          <span class="slide-badge">REQUISITO 2 · ETAPA 3</span>
+          <h2 class="slide-title">2. Carrusel de Imágenes Automático</h2>
+          <p class="slide-subtitle">Slider Hero principal con temporizador automático + Carrusel de Experiencias y Platos</p>
+        </div>
+        <span class="slide-num-pill">Diapositiva 3 / 8</span>
+      </div>
+      <div class="slide-body">
+        <div class="slide-left">
+          <div class="slide-card">
+            <ul class="slide-list">
+              <li><strong>Transición Automática (<code>setInterval</code>):</strong> El carrusel Hero de <code>index.html</code> recorre 4 paisajes y experiencias de El Intipalka cada <strong>5000 ms (5 segundos)</strong> en bucle continuo.</li>
+              <li><strong>Controles Manuales Completos:</strong> Botones de flecha <em>Anterior / Siguiente</em>, puntos indicadores inferiores (<em>dots</em>) y navegación con flechas del teclado.</li>
+              <li><strong>Pausa Inteligente y Gestos Táctiles:</strong> Se pausa automáticamente al pasar el mouse (<code>mouseenter</code>) y soporta deslizamiento táctil (<code>touchstart</code> / <code>touchend</code>).</li>
+              <li><strong>Carrusel de Tarjetas en Experiencias y Platos:</strong> Flechas circulares con desplazamiento horizontal suave (<code>scrollBy</code>).</li>
+            </ul>
+          </div>
+          <div class="slide-codebox">
+            <div class="slide-codebox-title">💻 Temporizador Automático en js/components/hero-tours-carousel.js</div>
+            <code>function startAutoPlay() { autoTimer = setInterval(() =&gt; goToSlide(current + 1), 5000); }<br/>carousel.addEventListener('mouseenter', () =&gt; clearInterval(autoTimer));</code>
+          </div>
+        </div>
+        <div class="slide-right">
+          <div class="slide-img-grid">
+            <div class="slide-img-wrap">
+              <img src="assets/images/paisaje2.jpg" alt="Paisaje Viñedos Intipalka" />
+              <span class="slide-img-tag">🌅 Slide Automático 1: Viñedos del Valle de Ica</span>
+            </div>
+            <div class="slide-img-wrap">
+              <img src="assets/images/paisaje4.jpg" alt="Experiencia Enoturística" />
+              <span class="slide-img-tag">🍇 Slide Automático 2: Experiencias y Vendimia</span>
+            </div>
+          </div>
+          <div class="slide-caption-pill">📸 Carrusel Hero automático cada 5s + Carrusel de Tours y Platos Fuertes</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 4: VALIDACIÓN DEL FORMULARIO DE CONTACTO -->
+    <section class="slide-viewport" data-notes="Para el tercer requisito obligatorio (Validación básica del formulario de contacto), programamos la validación en tiempo real del formulario Escríbenos y del modal de Reservas en js/main.js. Se verifica que el nombre tenga al menos 2 caracteres, que el correo cumpla una expresión regular válida y que el mensaje supere los 10 caracteres. Además, al enviarse, la consulta viaja directamente al buzón del Panel de Administrador.">
+      <div class="slide-header">
+        <div>
+          <span class="slide-badge">REQUISITO 3 · ETAPA 3</span>
+          <h2 class="slide-title">3. Validación del Formulario de Contacto</h2>
+          <p class="slide-subtitle">Validación en tiempo real ("Escríbenos" y "Reservas") conectada al Panel Administrador</p>
+        </div>
+        <span class="slide-num-pill">Diapositiva 4 / 8</span>
+      </div>
+      <div class="slide-body">
+        <div class="slide-left">
+          <div class="slide-card">
+            <ul class="slide-list">
+              <li><strong>Validación en Vivo (<code>input</code> y <code>blur</code>):</strong> Verifica cada campo antes de permitir el envío del formulario en <code>index.html</code>.</li>
+              <li><strong>Reglas de Validación:</strong> Nombre obligatorio (mínimo 2 letras), Correo Electrónico con <strong>Expresión Regular</strong> y Mensaje con mínimo 10 caracteres.</li>
+              <li><strong>Feedback Visual Dinámico:</strong> Aplica clases <code>.field--error</code> (borde rojo + mensaje explicativo) o <code>.field--success</code> (borde verde).</li>
+              <li><strong>Conectado al Panel Admin:</strong> Al enviarse válidamente, el mensaje se guarda en <code>localStorage</code> y aparece en el buzón <em>"Mensajes y Consultas"</em> del Administrador.</li>
+            </ul>
+          </div>
+          <div class="slide-codebox">
+            <div class="slide-codebox-title">💻 Expresión Regular y Envío en js/pages/home.js</div>
+            <code>const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;<br/>saveContactMessageToStorage({ name, email, message }); // Llega al Admin</code>
+          </div>
+        </div>
+        <div class="slide-right">
+          <div class="slide-img-grid">
+            <div class="slide-img-wrap">
+              <img src="assets/images/captura-escribenos.png" alt="Formulario Escríbenos Validado" />
+              <span class="slide-img-tag">✅ Captura Real: Formulario "Escríbenos" Validado</span>
+            </div>
+            <div class="slide-img-wrap">
+              <img src="assets/images/lugar-vino.jpg" alt="Atención y Reservas" />
+              <span class="slide-img-tag">📅 Validación del Modal de Reserva de Mesas</span>
+            </div>
+          </div>
+          <div class="slide-caption-pill">📸 Validación instantánea de campos y conexión directa con admin.html</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 5: MANIPULACIÓN DEL DOM (appendChild / removeChild) -->
+    <section class="slide-viewport" data-notes="Un aspecto técnico fundamental de este avance es la manipulación nativa del DOM mediante createElement, appendChild y removeChild. En lugar de tener elementos estáticos, JavaScript construye e inyecta los botones de personalización, etiquetas de stock y filas del carrito con appendChild, y elimina explícitamente los nodos del DOM con removeChild cuando el cliente quita un plato o cuando el administrador libera una mesa.">
+      <div class="slide-header">
+        <div>
+          <span class="slide-badge">ARQUITECTURA DOM EN JAVASCRIPT</span>
+          <h2 class="slide-title">4. Manipulación del DOM: appendChild y removeChild</h2>
+          <p class="slide-subtitle">Creación, inserción y eliminación dinámica de nodos HTML en tiempo de ejecución</p>
+        </div>
+        <span class="slide-num-pill">Diapositiva 5 / 8</span>
+      </div>
+      <div class="slide-body">
+        <div class="slide-left">
+          <div class="slide-card">
+            <ul class="slide-list">
+              <li><strong><code>document.createElement()</code> + <code>appendChild()</code>:</strong> Inyecta dinámicamente en cada plato el botón de favoritos (♥), la etiqueta de disponibilidad y el botón <em>"+ Agregar / Personalizar"</em>.</li>
+              <li><strong>Construcción Dinámica de Listas:</strong> Genera los ítems del carrito de compras y las tarjetas de pedidos, reservas y mensajes dentro de <code>admin.html</code>.</li>
+              <li><strong>Eliminación Explícita con <code>removeChild()</code>:</strong> Cuando el usuario elimina un plato del carrito, se remueve el nodo hijo directamente del contenedor padre.</li>
+              <li><strong>Liberación de Mesas en el Admin:</strong> Al pulsar <em>"🗑️ Liberar mesa / Eliminar"</em>, el nodo de la tarjeta se elimina del DOM con <code>parentNode.removeChild(cardEl)</code>.</li>
+            </ul>
+          </div>
+          <div class="slide-codebox">
+            <div class="slide-codebox-title">💻 Inserción y Eliminación Nativa en js/features/menu/ y js/features/admin/</div>
+            <code>cardBody.appendChild(addBtn); // Inserta botón en cada plato<br/>if (cardEl &amp;&amp; cardEl.parentNode) cardEl.parentNode.removeChild(cardEl);</code>
+          </div>
+        </div>
+        <div class="slide-right">
+          <div class="slide-img-grid">
+            <div class="slide-img-wrap">
+              <img src="assets/images/lomo-saltado-en-salsa.jpg" alt="Lomo Saltado en Salsa Tannat" />
+              <span class="slide-img-tag">🥩 Tarjeta intervenida con appendChild()</span>
+            </div>
+            <div class="slide-img-wrap">
+              <img src="assets/images/aji-galllina.jpg" alt="Ají de Gallina Cremoso" />
+              <span class="slide-img-tag">🍛 Etiquetas de Stock y Favoritos dinámicos</span>
+            </div>
+          </div>
+          <div class="slide-caption-pill">📸 Nodos creados, actualizados y eliminados dinámicamente en el DOM</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 6: PERSONALIZACIÓN DE PLATOS, STOCK Y MÉTODOS DE PAGO -->
+    <section class="slide-viewport" data-notes="Como valor agregado para el cliente en menu.html, creamos un modal personalizador de platos de dos columnas. El comensal puede elegir el tamaño de porción, quitar ingredientes como cebolla o ají sin costo, o sumar guarniciones extra viendo cómo se actualiza el precio al instante. Además, puede elegir su método de pago entre Efectivo, Tarjeta o Yape/Plin.">
+      <div class="slide-header">
+        <div>
+          <span class="slide-badge">FUNCIONALIDADES AVANZADAS DEL RESTAURANTE</span>
+          <h2 class="slide-title">5. Personalización de Platos, Stock y Pagos</h2>
+          <p class="slide-subtitle">Experiencia de compra interactiva en la Carta (js/features/menu/)</p>
+        </div>
+        <span class="slide-num-pill">Diapositiva 6 / 8</span>
+      </div>
+      <div class="slide-body">
+        <div class="slide-left">
+          <div class="slide-card">
+            <ul class="slide-list">
+              <li><strong>Modal Personalizador (2 Columnas):</strong> Permite elegir tamaño de porción (Regular, Personal o Familiar), quitar ingredientes (<em>sin cebolla, sin ají, bajo en sal</em>) y añadir extras con recargo automático.</li>
+              <li><strong>Disponibilidad en Tiempo Real:</strong> Cada plato muestra <code>● Disponible</code> (verde) o <code>✕ Agotado</code> (rojo, deshabilitando el botón de compra).</li>
+              <li><strong>Selector de Método de Pago:</strong> El cliente elige entre <strong>💵 Efectivo</strong>, <strong>💳 Tarjeta (Visa/Mastercard)</strong> o <strong>📱 Pago Digital (Yape / Plin)</strong>.</li>
+              <li><strong>Integración con WhatsApp:</strong> Envía el resumen detallado con las personalizaciones y el medio de pago elegido.</li>
+            </ul>
+          </div>
+          <div class="slide-codebox">
+            <div class="slide-codebox-title">💻 Cálculo de Extras y Pagos en js/features/menu/dish-customizer.js y cart-drawer.js</div>
+            <code>const finalUnitPrice = dish.price + sizeDelta + extrasTotal;<br/>paymentMethod: 'Efectivo' | 'Tarjeta (Visa / Mastercard)' | 'Pago Digital (Yape / Plin)'</code>
+          </div>
+        </div>
+        <div class="slide-right">
+          <div class="slide-img-grid">
+            <div class="slide-img-wrap">
+              <img src="assets/images/tiradito.jpg" alt="Tiradito al Ají Amarillo" />
+              <span class="slide-img-tag">🍽️ Personalización: Porción, Sin Cebolla/Ají y Extras</span>
+            </div>
+            <div class="slide-img-wrap">
+              <img src="assets/images/varios-vinos.jpg" alt="Selección de Vinos Intipalka" />
+              <span class="slide-img-tag">💳 Carrito con Efectivo, Tarjeta y Yape / Plin</span>
+            </div>
+          </div>
+          <div class="slide-caption-pill">📸 Personalizador interactivo con cálculo de precios en vivo</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 7: PANEL DE ADMINISTRADOR -->
+    <section class="slide-viewport" data-notes="El corazón de nuestro Avance 3 es el Panel de Administrador en admin.html. Cuenta con un login seguro y 4 módulos sincronizados en vivo con la tienda del cliente: Pedidos en Vivo para controlar el estado de cada comanda y liberar mesas, Stock de la Carta para marcar platos como Disponible o Agotado al instante, Reservas de Mesas y el Buzón de Mensajes.">
+      <div class="slide-header">
+        <div>
+          <span class="slide-badge">SISTEMA DE GESTIÓN EN TIEMPO REAL</span>
+          <h2 class="slide-title">6. Panel de Administrador (admin.html)</h2>
+          <p class="slide-subtitle">Control centralizado de Pedidos, Stock, Reservas y Consultas sincronizado con localStorage</p>
+        </div>
+        <span class="slide-num-pill">Diapositiva 7 / 8</span>
+      </div>
+      <div class="slide-body">
+        <div class="slide-left">
+          <div class="slide-card">
+            <ul class="slide-list">
+              <li><strong>Acceso Protegido y KPIs en Vivo:</strong> Login de administrador (<code>admin</code> / <code>intipalka2026</code>) y 4 tarjetas superiores con contadores automáticos.</li>
+              <li><strong>1. Pedidos en Vivo:</strong> Muestra cada orden con sus platos personalizados, método de pago, botones de etapa y botón <em>"🗑️ Liberar mesa / Eliminar"</em>.</li>
+              <li><strong>2. Stock de la Carta:</strong> Interruptor para cambiar cualquiera de los 15 platos entre <strong>Disponible</strong> y <strong>Agotado</strong>, reflejándose al instante en <code>menu.html</code>.</li>
+              <li><strong>3. Reservas y 4. Mensajes:</strong> Administra las mesas reservadas y las consultas enviadas desde el formulario <em>"Escríbenos"</em>.</li>
+            </ul>
+          </div>
+          <div class="slide-codebox">
+            <div class="slide-codebox-title">💻 Sincronización entre Pestañas en js/pages/admin.js</div>
+            <code>window.addEventListener('storage', () =&gt; { renderAll(); });</code>
+          </div>
+        </div>
+        <div class="slide-right">
+          <div class="slide-img-grid">
+            <div class="slide-img-wrap">
+              <img src="assets/images/captura-admin.png" alt="Captura Real del Panel de Administrador" />
+              <span class="slide-img-tag">⚙️ Captura Real: Pedidos en Vivo en admin.html</span>
+            </div>
+            <div class="slide-img-wrap">
+              <img src="assets/images/comida_1.jpg" alt="Control de Stock de Platos" />
+              <span class="slide-img-tag">📦 Sincronización instantánea con menu.html</span>
+            </div>
+          </div>
+          <div class="slide-caption-pill">📸 Gestión integral del restaurante en tiempo real desde admin.html</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 8: SEGUIMIENTO DE PEDIDO Y MODO OSCURO -->
+    <section class="slide-viewport" data-notes="Finalmente, implementamos el seguimiento de pedido en tiempo real en 4 etapas y el Modo Oscuro en toda la plataforma. El cliente visualiza en qué etapa está su pedido, pero solo el Administrador puede avanzar el estado desde su panel. Cuando el Administrador marca la etapa 4 (Servido en Mesa), todos los pasos quedan como Completado y el botón flotante desaparece automáticamente.">
+      <div class="slide-header">
+        <div>
+          <span class="slide-badge">SINCRONIZACIÓN CLIENTE ↔ ADMINISTRADOR</span>
+          <h2 class="slide-title">7. Seguimiento de Pedido en Vivo y Modo Oscuro</h2>
+          <p class="slide-subtitle">Trazabilidad de comandas en 4 etapas y tema visual adaptable (Dark Mode)</p>
+        </div>
+        <span class="slide-num-pill">Diapositiva 8 / 8</span>
+      </div>
+      <div class="slide-body">
+        <div class="slide-left">
+          <div class="slide-card">
+            <ul class="slide-list">
+              <li><strong>Línea de Tiempo de 4 Etapas:</strong> <code>1. Pedido Recibido</code> ➔ <code>2. En Cocina (Preparando)</code> ➔ <code>3. Control de Calidad</code> ➔ <code>4. Pedido Servido en Mesa</code>.</li>
+              <li><strong>Separación Real de Roles:</strong> El cliente ve su progreso en modo lectura desde <code>menu.html</code>; únicamente el Administrador cambia el estado desde <code>admin.html</code>.</li>
+              <li><strong>Cierre Inteligente:</strong> Al marcarse la Etapa 4 (<em>Servido en Mesa</em>), las 4 fases muestran <code>✔ Completado</code> y el botón flotante verde se oculta automáticamente.</li>
+              <li><strong>Modo Oscuro (Dark Mode):</strong> Botón 🌙/☀️ sincronizado con <code>data-theme="dark"</code> tanto en las páginas del cliente como en el Panel Admin.</li>
+            </ul>
+          </div>
+          <div class="slide-codebox">
+            <div class="slide-codebox-title">💻 Ocultamiento Automático al Servir en Mesa (js/features/menu/order-tracker.js)</div>
+            <code>const isCompleted = order.stage &gt;= 3 || i &lt; order.stage;<br/>if (order.stage &gt;= 3 &amp;&amp; fab) { fab.hidden = true; } // Se oculta al completarse</code>
+          </div>
+        </div>
+        <div class="slide-right">
+          <div class="slide-img-grid">
+            <div class="slide-img-wrap">
+              <img src="assets/images/captura-tracker.png" alt="Botón Flotante de Seguimiento" style="object-fit: contain; background: #FAF6F2; padding: 1.5rem;" />
+              <span class="slide-img-tag">📍 Botón Flotante en Vivo (#INTI) en menu.html</span>
+            </div>
+            <div class="slide-img-wrap">
+              <img src="assets/images/paisaje3.jpg" alt="Atardecer en El Intipalka" />
+              <span class="slide-img-tag">🌙 Soporte Completo para Modo Claro y Modo Oscuro</span>
+            </div>
+          </div>
+          <div class="slide-caption-pill">📸 ¡Gracias! — Demostración en vivo de El Intipalka</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUION DEL EXPOSITOR -->
+    <aside class="speaker-notes" id="speakerNotesBox">
+      <div class="speaker-notes-header">🎙️ Guion sugerido para decir en esta diapositiva:</div>
+      <p id="speakerNotesText"></p>
+    </aside>
+
+    <!-- CONTROLES INFERIORES -->
+    <div class="pres-controls">
+      <button type="button" class="nav-btn" id="prevSlideBtn">⬅ Anterior</button>
+      <div class="dots-bar" id="dotsContainer"></div>
+      <button type="button" class="nav-btn" id="nextSlideBtn">Siguiente ➡</button>
+    </div>
+
+  </main>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide-viewport'));
+      const dotsContainer = document.getElementById('dotsContainer');
+      const prevBtn = document.getElementById('prevSlideBtn');
+      const nextBtn = document.getElementById('nextSlideBtn');
+      const notesBox = document.getElementById('speakerNotesBox');
+      const notesText = document.getElementById('speakerNotesText');
+      const toggleNotesBtn = document.getElementById('toggleNotesBtn');
+      const fullscreenBtn = document.getElementById('fullscreenBtn');
+      const printSlidesBtn = document.getElementById('printSlidesBtn');
+      let current = 0;
+
+      if (printSlidesBtn) {
+        printSlidesBtn.addEventListener('click', () => window.print());
+      }
+
+      slides.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'dot-btn' + (idx === 0 ? ' is-active' : '');
+        dot.textContent = String(idx + 1);
+        dot.addEventListener('click', () => goTo(idx));
+        dotsContainer.appendChild(dot);
+      });
+
+      function updateNotes() {
+        const note = slides[current].getAttribute('data-notes') || '';
+        notesText.textContent = note;
+      }
+
+      function goTo(index) {
+        current = (index + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle('is-active', i === current));
+        Array.from(dotsContainer.children).forEach((d, i) => d.classList.toggle('is-active', i === current));
+        updateNotes();
+      }
+
+      prevBtn.addEventListener('click', () => goTo(current - 1));
+      nextBtn.addEventListener('click', () => goTo(current + 1));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          goTo(current - 1);
+        }
+      });
+
+      toggleNotesBtn.addEventListener('click', () => {
+        notesBox.classList.toggle('is-hidden');
+      });
+
+      fullscreenBtn.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      updateNotes();
+    })();
+  </script>
+</body>
+</html>

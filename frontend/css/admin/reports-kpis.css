@@ -1,0 +1,156 @@
+
+.res-act-btn.is-chef-active {
+    background: var(--color-ink) !important;
+    border-color: var(--color-gold) !important;
+    color: #f3cf98 !important;
+}
+
+.admin-goal-metrics {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.admin-goal-sublabel {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--color-taupe);
+    margin-bottom: 2px;
+}
+
+.admin-goal-current {
+    font-family: var(--font-mono);
+    font-size: 1.35rem;
+    color: var(--color-success);
+}
+
+.admin-goal-target {
+    font-family: var(--font-mono);
+    font-size: 1.15rem;
+    color: var(--color-ink);
+}
+
+.admin-goal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.admin-goal-status-text {
+    font-size: 0.78rem;
+    color: var(--color-ink-muted);
+}
+
+.admin-goal-edit-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.admin-goal-edit-inline input {
+    width: 96px;
+    padding: 5px 8px;
+    border: 1.5px solid #d9c8b8;
+    border-radius: 7px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.pay-dist-stacked-bar {
+    display: flex;
+    width: 100%;
+    height: 14px;
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+    background: #f0e7de;
+    gap: 2px;
+    margin-bottom: 14px;
+}
+
+.pay-dist-seg {
+    height: 100%;
+    transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pay-dist-seg--cash { background: var(--color-success); }
+.pay-dist-seg--card { background: var(--color-info); }
+.pay-dist-seg--digi { background: var(--color-digital); }
+
+
+.pay-dist-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.pay-dist-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.81rem;
+    padding: 6px 10px;
+    border-radius: var(--radius-md);
+    background: var(--color-cream-tint);
+    font-variant-numeric: tabular-nums;
+}
+
+.pay-dist-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--color-ink);
+}
+
+.pay-dist-val {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--color-ink-brown);
+}
+
+.pay-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+.pay-dot--cash { background: var(--color-success); }
+.pay-dot--card { background: var(--color-info); }
+.pay-dot--digi { background: var(--color-digital); }
+
+html[data-theme="dark"] .admin-goal-target,
+html[data-theme="dark"] .pay-dist-label,
+html[data-theme="dark"] .pay-dist-val {
+    color: var(--color-border-cream);
+}
+
+html[data-theme="dark"] .admin-goal-status-text,
+html[data-theme="dark"] .admin-goal-sublabel {
+    color: var(--color-dark-muted);
+}
+
+html[data-theme="dark"] .pay-dist-row {
+    background: var(--color-dark-card);
+}
+
+html[data-theme="dark"] .admin-goal-edit-inline input {
+    background: #161111;
+    border-color: var(--color-dark-border);
+    color: var(--color-border-cream);
+}
+
+/* ==========================================================================
+   SUITE DE GRÁFICOS ESTADÍSTICOS INTERACTIVOS (IMPECCABLE BI CHARTS)
+   ========================================================================== */
+.admin-charts-suite {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+}

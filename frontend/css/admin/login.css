@@ -1,0 +1,175 @@
+/* ==========================================================================
+   admin.css  –  Estilos del Panel de Administración (El Intipalka)
+   ========================================================================== */
+
+.admin-body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    min-height: 100vh;
+}
+
+/* --------------------------------------------------------------------------
+   PANTALLA DE LOGIN DEL ADMINISTRADOR
+   -------------------------------------------------------------------------- */
+.admin-login-backdrop {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, var(--color-ink-deep) 0%, #4a2028 60%, #1c1012 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 2000;
+}
+
+.admin-login-backdrop[hidden],
+.admin-layout[hidden],
+.admin-login-error[hidden] {
+    display: none !important;
+}
+
+.admin-login-card {
+    background: var(--color-white);
+    border-radius: var(--radius-modal);
+    max-width: 430px;
+    width: 100%;
+    padding: 36px 32px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.admin-login-brand {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.admin-login-logo {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.admin-login-brand span {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--color-brand-primary);
+    margin-bottom: 4px;
+}
+
+.admin-login-brand h2 {
+    font-family: var(--font-serif);
+    font-size: 1.65rem;
+    color: var(--color-ink);
+    margin: 0 0 8px;
+}
+
+.admin-login-brand p {
+    font-size: 0.84rem;
+    color: #6b5c5e;
+    margin: 0;
+    line-height: 1.45;
+}
+
+.admin-login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.admin-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.admin-field label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-ink);
+}
+
+.admin-field input {
+    padding: 11px 14px;
+    border: 1.5px solid var(--color-border-warm);
+    border-radius: 9px;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.admin-field input:focus {
+    border-color: var(--color-brand-primary);
+}
+
+.admin-login-error {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--color-danger);
+    background: #ffebee;
+    padding: 8px 12px;
+    border-radius: 7px;
+}
+
+.admin-btn-primary {
+    padding: 13px 18px;
+    background: var(--color-brand-primary);
+    color: var(--color-white);
+    border: none;
+    border-radius: 9px;
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.admin-btn-primary:hover {
+    background: #681120;
+    transform: translateY(-1px);
+}
+
+.admin-login-hint {
+    background: #fdf8f2;
+    border: 1px dashed #d9c5b0;
+    border-radius: var(--radius-md);
+    padding: 9px 12px;
+    font-size: 0.76rem;
+    color: var(--color-ink-soft);
+    text-align: center;
+}
+
+.admin-login-hint code {
+    background: #efe5da;
+    padding: 2px 6px;
+    border-radius: var(--radius-xs);
+    color: var(--color-ink);
+    font-weight: 700;
+}
+
+.admin-back-link {
+    text-align: center;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-brand-primary);
+    text-decoration: none;
+    margin-top: 4px;
+}
+
+.admin-back-link:hover {
+    text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   LAYOUT GENERAL DEL DASHBOARD (SIDEBAR + MAIN)
+   -------------------------------------------------------------------------- */
+.admin-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
+    align-items: stretch;
+}

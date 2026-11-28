@@ -1,0 +1,6 @@
+/* Modularización por responsabilidad de darkmode.css */
+@import url("./shared/variables.css");
+@import url("./darkmode/variables.css");
+@import url("./darkmode/home-sections.css");
+@import url("./darkmode/pages-carrito.css");
+@import url("./darkmode/modals-footer.css");

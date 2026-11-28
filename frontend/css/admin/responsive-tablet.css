@@ -1,0 +1,232 @@
+
+.admin-layout.is-sidebar-collapsed {
+    grid-template-columns: 0px minmax(0, 1fr);
+}
+
+.admin-layout.is-sidebar-collapsed .admin-sidebar {
+    padding-left: 0;
+    padding-right: 0;
+    overflow: hidden;
+    border-right: none;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.admin-sidebar {
+    transition: opacity 0.22s ease, padding 0.22s ease;
+}
+
+.admin-sidebar-collapsible {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+/* Botón Hamburguesa (en la barra superior y en la cabecera móvil del sidebar) */
+.admin-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+
+.admin-hamburger-btn,
+.admin-desktop-hamburger {
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-lg);
+    border: 1.5px solid rgba(229, 179, 130, 0.38);
+    background: rgba(255, 255, 255, 0.08);
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+}
+
+.admin-hamburger-btn {
+    display: none;
+    margin-left: auto;
+}
+
+.admin-desktop-hamburger {
+    background: var(--color-white);
+    border-color: #dfd0c2;
+    box-shadow: 0 3px 10px rgba(43, 22, 25, 0.07);
+}
+
+.admin-desktop-hamburger:hover,
+.admin-hamburger-btn:hover {
+    border-color: var(--color-brand-primary);
+    transform: translateY(-1px);
+}
+
+.admin-hamburger-bar {
+    display: block;
+    width: 20px;
+    height: 2.2px;
+    border-radius: var(--radius-pill);
+    background: var(--color-gold);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.admin-desktop-hamburger .admin-hamburger-bar {
+    background: var(--color-ink);
+}
+
+html[data-theme="dark"] .admin-desktop-hamburger {
+    background: var(--color-dark-card);
+    border-color: var(--color-gold);
+}
+
+html[data-theme="dark"] .admin-desktop-hamburger .admin-hamburger-bar {
+    background: var(--color-gold);
+}
+
+/* Animación a "X" cuando el menú móvil está abierto */
+.admin-hamburger-btn.is-active .admin-hamburger-bar:nth-child(1) {
+    transform: translateY(7.2px) rotate(45deg);
+}
+
+.admin-hamburger-btn.is-active .admin-hamburger-bar:nth-child(2) {
+    opacity: 0;
+}
+
+.admin-hamburger-btn.is-active .admin-hamburger-bar:nth-child(3) {
+    transform: translateY(-7.2px) rotate(-45deg);
+}
+
+.admin-main {
+    min-width: 0;
+    overflow-x: hidden;
+}
+
+.admin-section-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* 1. Laptops pequeñas y Tablets horizontales (<= 1180px) */
+@media (max-width: 1180px) {
+    .admin-layout {
+        grid-template-columns: 235px minmax(0, 1fr);
+    }
+
+    .admin-main {
+        padding: 24px 24px 50px;
+    }
+
+    .admin-kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .admin-tables-floor-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* 2. Tablets verticales y Móviles (<= 960px): Menú desplegable con Botón Hamburguesa */
+@media (max-width: 960px) {
+    .admin-layout,
+    .admin-layout.is-sidebar-collapsed {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .admin-layout.is-sidebar-collapsed .admin-sidebar {
+        padding: 14px 18px;
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .admin-sidebar {
+        position: sticky;
+        top: 0;
+        z-index: 1200;
+        padding: 14px 18px;
+        height: auto;
+        min-height: auto;
+        box-shadow: 0 6px 20px rgba(20, 10, 12, 0.25);
+    }
+
+    .admin-sidebar-brand {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+
+    .admin-hamburger-btn {
+        display: inline-flex;
+    }
+
+    .admin-desktop-hamburger {
+        display: none;
+    }
+
+    /* Menú desplegable al pulsar el botón hamburguesa */
+    .admin-sidebar-collapsible {
+        display: none;
+        margin-top: 14px;
+        padding-top: 14px;
+        border-top: 1px solid rgba(229, 179, 130, 0.22);
+        animation: adminSectionReveal 0.22s ease forwards;
+    }
+
+    .admin-sidebar.is-menu-open .admin-sidebar-collapsible {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .admin-sidebar-nav {
+        flex-direction: column;
+        overflow-x: visible;
+        gap: 6px;
+        padding-bottom: 4px;
+    }
+
+    .admin-nav-btn {
+        width: 100%;
+        padding: 11px 14px;
+        font-size: 0.85rem;
+    }
+
+    .admin-nav-badge {
+        margin-left: auto;
+    }
+
+    .admin-sidebar-footer {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+        padding-top: 10px;
+    }
+
+    .admin-ActionLink,
+    .admin-logout-btn {
+        flex: 1 1 auto;
+        justify-content: center;
+        text-align: center;
+        padding: 8px 12px;
+        font-size: 0.78rem;
+    }
+
+    .admin-main {
+        padding: 22px 20px 80px;
+    }
+
+    .admin-report-highlights,
+    .admin-report-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-table {
+        min-width: 640px;
+    }
+}

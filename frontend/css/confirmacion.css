@@ -1,0 +1,186 @@
+/* ==========================================================================
+   EL INTIPALKA - ESTILOS DE CONFIRMACIÓN DE RESERVACIÓN (confirmacion.css)
+   Descripción: Estilos específicos para confirmacion.html (Tarjeta de éxito,
+   Resumen de reserva confirmada, Botones de navegación y agradecimiento).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CONTENEDOR Y TARJETA DE CONFIRMACIÓN
+   -------------------------------------------------------------------------- */
+.confirmation-container {
+  max-width: 850px;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+
+.confirmation-card {
+  padding: 55px 40px;
+  text-align: center;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  background: var(--color-white);
+  border-top: 5px solid var(--reserve-color);
+  animation: fadeIn 0.6s ease forwards;
+}
+
+/* Ícono circular de verificación exitosa */
+.confirmation-icon {
+  margin: 0 auto 20px auto;
+  width: 75px;
+  height: 75px;
+  line-height: 75px;
+  font-size: 2.3em;
+  background-color: var(--reserve-color);
+  color: var(--color-white);
+  border-radius: 50%;
+  box-shadow: 0 6px 20px rgba(30, 126, 78, 0.35);
+}
+
+.confirmation-subtitle {
+  color: var(--reserve-color);
+  letter-spacing: 2px;
+  font-weight: 700;
+  font-size: 0.9em;
+  font-family: var(--font-sans);
+  display: block;
+}
+
+.confirmation-title {
+  font-family: var(--font-serif);
+  font-size: 2.4em;
+  color: var(--color-ink);
+  margin: 10px 0 16px 0;
+}
+
+.confirmation-text {
+  font-size: 1.1em;
+  line-height: 1.7;
+  color: #555555;
+  max-width: 600px;
+  margin: 0 auto 25px auto;
+}
+
+/* --------------------------------------------------------------------------
+   2. RECUADRO CON DETALLES DE LA RESERVA
+   -------------------------------------------------------------------------- */
+.confirmation-info-box {
+  background: #faf6f0;
+  border-radius: var(--radius-md);
+  padding: 22px;
+  max-width: 550px;
+  margin: 0 auto 35px auto;
+  border-left: 4px solid var(--color-brand-primary);
+  text-align: left;
+}
+
+.confirmation-info-box h4 {
+  margin: 0 0 10px 0;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: 1.15em;
+}
+
+.confirmation-info-box p {
+  margin: 0 0 8px 0;
+  font-size: 0.92em;
+  color: var(--dm-text-muted);
+  line-height: 1.5;
+}
+
+.confirmation-info-box p:last-child {
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. BOTONES DE ACCIÓN POST-RESERVA
+   -------------------------------------------------------------------------- */
+.confirmation-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-menu-alt {
+  background-color: var(--color-brand-primary);
+  color: var(--color-white);
+}
+
+.btn-menu-alt:hover {
+  background-color: #5d101d;
+  box-shadow: 0 6px 18px rgba(133, 24, 42, 0.4);
+}
+
+.btn-print {
+  background-color: var(--color-ink);
+  color: var(--color-gold);
+  border: 1.5px solid #c5a059;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: all 0.25s ease;
+}
+
+.btn-print:hover {
+  background-color: #251316;
+  color: var(--color-white);
+  box-shadow: 0 6px 18px rgba(59, 34, 37, 0.35);
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   4. ESTILOS DE IMPRESIÓN DEL COMPROBANTE (@media print)
+   -------------------------------------------------------------------------- */
+@media print {
+  .navbar,
+  .footer,
+  .confirmation-buttons,
+  .voucher-copy-btn,
+  .back-to-top-btn,
+  .dark-mode-toggle {
+    display: none !important;
+  }
+
+  body {
+    background: var(--color-white) !important;
+    color: #000000 !important;
+  }
+
+  .confirmation-container {
+    margin: 0 auto !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .confirmation-card {
+    box-shadow: none !important;
+    border: 2px solid var(--color-ink) !important;
+    border-top: 6px solid var(--reserve-color) !important;
+    padding: 30px !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. RESPONSIVIDAD ESPECÍFICA
+   -------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+  .confirmation-card {
+    padding: 35px 20px;
+  }
+
+  .confirmation-title {
+    font-size: 1.9em;
+  }
+
+  .confirmation-buttons {
+    flex-direction: column;
+  }
+
+  .confirmation-buttons .btn {
+    width: 100%;
+    text-align: center;
+  }
+}

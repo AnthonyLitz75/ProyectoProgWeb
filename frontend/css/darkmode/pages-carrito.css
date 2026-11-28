@@ -1,0 +1,214 @@
+
+html[data-theme="dark"] .menu-hero .section-title,
+html[data-theme="dark"] .menu-hero h1 {
+    color: var(--dm-text-heading);
+}
+
+html[data-theme="dark"] .menu-hero-desc {
+    color: var(--dm-text-muted);
+}
+
+
+/* --- CARTA / MENÚ (dish-cards) --- */
+html[data-theme="dark"] .menu-container {
+    background-color: var(--dm-menu-container-bg);
+}
+
+html[data-theme="dark"] .category-title {
+    color: #e8d5c8;
+    border-color: #4a3030;
+}
+
+html[data-theme="dark"] .dish-card {
+    background-color: var(--dm-bg-card);
+    box-shadow: 0 4px 16px var(--dm-shadow);
+}
+
+html[data-theme="dark"] .dish-card:hover {
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+html[data-theme="dark"] .dish-header h3 {
+    color: var(--dm-text);
+}
+
+html[data-theme="dark"] .dish-info > p,
+html[data-theme="dark"] .dish-info p:not(.price) {
+    color: var(--dm-text-muted);
+}
+
+/* Las fotos se atenúan levemente para no quemar la vista */
+html[data-theme="dark"] .dish-card img {
+    filter: brightness(0.88);
+}
+
+
+/* --- PÁGINA RESERVA --- */
+html[data-theme="dark"] .reservation-hero {
+    filter: brightness(0.75);
+}
+
+html[data-theme="dark"] .reservation-card {
+    background-color: var(--dm-reservation-card-bg);
+    border-color: var(--dm-border);
+    color: var(--dm-text);
+}
+
+html[data-theme="dark"] .card-header h2,
+html[data-theme="dark"] .card-header p {
+    color: var(--dm-text);
+}
+
+html[data-theme="dark"] .form-box label {
+    color: var(--dm-text);
+}
+
+html[data-theme="dark"] .form-box input,
+html[data-theme="dark"] .form-box select,
+html[data-theme="dark"] .form-box textarea {
+    background: var(--dm-bg-input);
+    border-color: var(--dm-border);
+    color: var(--dm-text);
+}
+
+html[data-theme="dark"] .form-box input::placeholder,
+html[data-theme="dark"] .form-box textarea::placeholder {
+    color: #605555;
+}
+
+html[data-theme="dark"] .form-box select option {
+    background: #252525;
+}
+
+html[data-theme="dark"] .info-card {
+    background-color: var(--dm-bg-card);
+    border-color: var(--dm-border);
+    color: var(--dm-text);
+}
+
+html[data-theme="dark"] .info-card h3 {
+    color: var(--dm-text-heading);
+}
+
+html[data-theme="dark"] .info-list li p,
+html[data-theme="dark"] .info-list li strong {
+    color: var(--dm-text);
+}
+
+
+/* --- PÁGINA CONFIRMACIÓN --- */
+html[data-theme="dark"] .confirmation-container {
+    background-color: var(--dm-bg);
+}
+
+html[data-theme="dark"] .confirmation-card {
+    background-color: var(--dm-confirmation-bg);
+    border-color: var(--dm-border);
+    box-shadow: 0 8px 30px var(--dm-shadow);
+    color: var(--dm-text);
+}
+
+html[data-theme="dark"] .confirmation-title {
+    color: var(--dm-text-heading);
+}
+
+html[data-theme="dark"] .confirmation-text {
+    color: var(--dm-text-muted);
+}
+
+html[data-theme="dark"] .confirmation-info-box {
+    background: #1a1515;
+    border-color: var(--dm-border);
+}
+
+html[data-theme="dark"] .confirmation-info-box p {
+    color: var(--dm-text-muted);
+}
+
+
+/* --- CARRITO (drawer y modal) --- */
+html[data-theme="dark"] .cart-drawer {
+    background: #191414;
+    box-shadow: -6px 0 30px rgba(0,0,0,0.5);
+}
+
+html[data-theme="dark"] .cart-item {
+    background: #221c1c;
+    border-color: #2e2626;
+}
+
+html[data-theme="dark"] .cart-item-name {
+    color: #e0d5d5;
+}
+
+html[data-theme="dark"] .cart-item-price {
+    color: #c09070;
+}
+
+html[data-theme="dark"] .qty-controls {
+    background: #2a2020;
+    border-color: #3a3030;
+}
+
+html[data-theme="dark"] .qty-btn {
+    color: #e0d5d5;
+}
+
+html[data-theme="dark"] .qty-btn:hover {
+    background: #3a2828;
+}
+
+html[data-theme="dark"] .qty-value {
+    color: #e0d5d5;
+}
+
+html[data-theme="dark"] .cart-footer {
+    background: #1a1414;
+    border-color: #2e2626;
+}
+
+html[data-theme="dark"] .cart-total-label {
+    color: #9a9090;
+}
+
+html[data-theme="dark"] .cart-total-amount {
+    color: #e8d5c8;
+}
+
+html[data-theme="dark"] .order-modal .modal-body {
+    background: #191414;
+    color: var(--dm-text);
+}
+
+html[data-theme="dark"] .order-modal {
+    background: #191414;
+}
+
+
+html[data-theme="dark"] .modal-name-field label {
+    color: var(--dm-text);
+}
+
+html[data-theme="dark"] .modal-name-field input {
+    background: var(--dm-bg-input);
+    border-color: var(--dm-border);
+    color: var(--dm-text);
+}
+
+html[data-theme="dark"] .modal-order-summary li {
+    color: var(--dm-text-muted);
+    border-color: var(--dm-border);
+}
+
+html[data-theme="dark"] .modal-total {
+    color: var(--dm-text-heading);
+    border-color: var(--dm-border);
+}
+
+
+/* --- VENTANAS FLOTANTES: DETALLE DEL PLATO Y PROMOCIÓN --- */
+html[data-theme="dark"] .dish-modal,
+html[data-theme="dark"] .promo-modal {
+    background: #1e1919;
+    color: var(--dm-text);
+}

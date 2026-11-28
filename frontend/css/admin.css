@@ -1,0 +1,22 @@
+/* Modularización por responsabilidad de admin.css */
+@import url("./shared/variables.css");
+@import url("./admin/login.css");
+@import url("./admin/layout.css");
+@import url("./admin/kpi-sections.css");
+@import url("./admin/orders.css");
+@import url("./admin/tables-toast.css");
+@import url("./admin/dishes-form.css");
+@import url("./admin/dark-theme.css");
+@import url("./admin/polish-icons.css");
+@import url("./admin/reports.css");
+@import url("./admin/reports-history-alerts.css");
+@import url("./admin/reservations-map.css");
+@import url("./admin/coupons-prices.css");
+@import url("./admin/modals.css");
+@import url("./admin/comms.css");
+@import url("./admin/responsive-tablet.css");
+@import url("./admin/responsive-mobile.css");
+@import url("./admin/footer.css");
+@import url("./admin/reports-kpis.css");
+@import url("./admin/reports-charts.css");
+@import url("./admin/reports-ops-dark.css");

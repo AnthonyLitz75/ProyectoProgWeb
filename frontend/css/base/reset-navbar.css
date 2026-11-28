@@ -1,0 +1,279 @@
+/* ==========================================================================
+   EL INTIPALKA - ESTILOS GLOBALES Y COMPONENTES COMPARTIDOS (styles.css)
+   Descripción: Reglas base, variables, barra de navegación, pie de página,
+   botones globales y utilidades tipográficas compartidas por todo el sitio.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. RESET Y CONFIGURACIÓN BASE
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: "Montserrat", Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f9f9f9;
+  color: #333333;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Compensación de desplazamiento para navegación con anclas fijas */
+section[id],
+#inicio,
+#historia,
+#nosotros,
+#tours,
+#testimonios,
+#contacto {
+  scroll-margin-top: 85px;
+}
+
+/* --------------------------------------------------------------------------
+   2. BARRA DE NAVEGACIÓN (HEADER & NAVBAR)
+   -------------------------------------------------------------------------- */
+.navbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  background-color: var(--color-ink); /* Tono vino tinto profundo y elegante */
+  color: var(--color-white);
+  padding: 22px 40px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Logotipo de la marca */
+.logo {
+  grid-column: 1;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.5em;
+  font-weight: 700;
+  color: var(--color-white);
+  text-decoration: none;
+  letter-spacing: 2px;
+  transition: transform 0.3s ease;
+  white-space: nowrap;
+}
+
+.logo:hover {
+  transform: scale(1.06);
+}
+
+.logo-symbol {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+/* Enlaces principales centrados en escritorio */
+.nav-links {
+  grid-column: 2;
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-links a {
+  display: inline-block;
+  color: var(--color-white);
+  text-decoration: none;
+  margin: 0 12px;
+  font-size: 0.95em;
+  font-family: var(--font-sans);
+  letter-spacing: 1px;
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+  padding-bottom: 4px;
+  white-space: nowrap;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--color-gold); /* Dorado suave */
+  transform: scale(1.08);
+}
+
+/* Elementos móviles ocultos por defecto en pantallas grandes */
+.nav-toggle {
+  display: none;
+}
+
+.nav-toggle-label {
+  display: none;
+}
+
+.btn-nav-mobile {
+  display: none;
+}
+
+/* Ajustes de navegación en laptops estándar */
+@media (min-width: 1025px) and (max-width: 1280px) {
+  .navbar {
+    padding: 18px 24px;
+  }
+
+  .nav-links a {
+    margin: 0 8px;
+    font-size: 0.88em;
+    letter-spacing: 0.5px;
+  }
+
+  .logo {
+    font-size: 1.35em;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   3. NAVEGACIÓN MÓVIL Y TABLET (MENÚ HAMBURGUESA)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    position: sticky;
+    top: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .logo {
+    margin-right: auto;
+  }
+
+  /* Botón Hamburguesa posicionado en la esquina derecha */
+  .nav-toggle-label {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 20px;
+    cursor: pointer;
+    z-index: 1002;
+    margin-left: auto;
+  }
+
+  .nav-toggle-label span {
+    display: block;
+    height: 3px;
+    width: 100%;
+    background-color: var(--color-white);
+    border-radius: 2px;
+    transition:
+      transform 0.3s ease,
+      opacity 0.3s ease,
+      background-color 0.3s ease;
+  }
+
+  /* Transformación de hamburguesa a cruz 'X' al abrir */
+  .nav-toggle:checked ~ .nav-toggle-label span:nth-child(1) {
+    transform: translateY(8.5px) rotate(45deg);
+    background-color: var(--color-gold);
+  }
+
+  .nav-toggle:checked ~ .nav-toggle-label span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  .nav-toggle:checked ~ .nav-toggle-label span:nth-child(3) {
+    transform: translateY(-8.5px) rotate(-45deg);
+    background-color: var(--color-gold);
+  }
+
+  /* Menú desplegable vertical flotante */
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: var(--color-ink-deep);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 20px 32px 20px;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    box-sizing: border-box;
+  }
+
+  /* Activación del menú al marcar el toggle */
+  .nav-toggle:checked ~ .nav-links {
+    display: flex;
+    animation: navSlideDown 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  /* Enlaces dentro del menú móvil */
+  .nav-links a {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 13px 0;
+    margin: 0;
+    font-size: 1.05em;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    color: #f1f1f1;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    transition:
+      color 0.3s ease,
+      background-color 0.3s ease,
+      transform 0.2s ease;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: var(--color-gold);
+    background-color: rgba(229, 179, 130, 0.08);
+    transform: none;
+  }
+
+  /* Botón Reservar dentro del menú desplegable móvil */
+  .btn-nav-mobile {
+    display: inline-block;
+    width: 100%;
+    max-width: 260px;
+    margin-top: 20px;
+    text-align: center;
+    background-color: var(--reserve-color);
+    color: var(--color-white) !important;
+    border-radius: var(--radius-xs);
+    padding: 14px 24px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    border-bottom: none !important;
+    box-shadow: 0 4px 15px rgba(30, 126, 78, 0.35);
+  }
+
+  .btn-nav-mobile:hover {
+    background-color: var(--reserve-hover);
+  }
+}

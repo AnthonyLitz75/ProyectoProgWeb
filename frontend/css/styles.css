@@ -1,0 +1,7 @@
+/* Modularización por responsabilidad de styles.css */
+@import url("./shared/variables.css");
+@import url("./base/reset-navbar.css");
+@import url("./base/navbar-mobile.css");
+@import url("./base/buttons-titles.css");
+@import url("./base/footer.css");
+@import url("./base/animations-tokens.css");

@@ -1,0 +1,149 @@
+
+.admin-form-card,
+.admin-registered-dishes-card {
+    background: var(--color-white);
+    border-radius: var(--radius-2xl);
+    padding: 26px 28px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+    border: 1px solid #ece3d8;
+}
+
+.admin-form-group {
+    margin-bottom: 18px;
+}
+
+.admin-form-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #2f2f2f;
+    margin-bottom: 7px;
+}
+
+.admin-form-group input[type="text"],
+.admin-form-group input[type="number"],
+.admin-form-group select,
+.admin-form-group textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #d9d9d9;
+    border-radius: 7px;
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    color: #333333;
+    background: var(--color-white);
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+
+.admin-form-group input:focus,
+.admin-form-group select:focus,
+.admin-form-group textarea:focus {
+    outline: none;
+    border-color: #2b7a4b;
+    box-shadow: 0 0 0 3px rgba(43, 122, 75, 0.12);
+}
+
+.admin-file-box {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #d9d9d9;
+    border-radius: 7px;
+    background: var(--color-white);
+    box-sizing: border-box;
+}
+
+.admin-file-box input[type="file"] {
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    color: #444444;
+    width: 100%;
+}
+
+.admin-btn-save-dish {
+    background-color: #2b7a4b;
+    color: var(--color-white);
+    border: none;
+    border-radius: 7px;
+    padding: 11px 22px;
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.15s;
+}
+
+.admin-btn-save-dish:hover {
+    background-color: #21603b;
+    transform: translateY(-1px);
+}
+
+/* Lista de Platos Registrados */
+.registered-dishes-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.registered-dish-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 14px 16px;
+    border: 1px solid #ece3d8;
+    border-radius: var(--radius-lg);
+    background: #faf7f2;
+    flex-wrap: wrap;
+}
+
+.registered-dish-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1;
+    min-width: 240px;
+}
+
+.registered-dish-thumb {
+    width: 84px;
+    height: 68px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    border: 1px solid #dfd3c3;
+    background: #f0ebe4;
+    flex-shrink: 0;
+}
+
+.registered-dish-info h4 {
+    margin: 0 0 4px 0;
+    font-size: 1rem;
+    color: var(--color-ink);
+}
+
+.registered-dish-info p {
+    margin: 4px 0 0 0;
+    font-size: 0.82rem;
+    color: #665859;
+    line-height: 1.4;
+}
+
+.registered-dish-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.registered-dish-price {
+    font-weight: 700;
+    color: #2b7a4b;
+    font-size: 0.92rem;
+}
+
+/* Modo Oscuro Completo para el Admin */
+html[data-theme="dark"] .admin-body {
+    background-color: #120e0e;
+    color: #e8dede;
+}

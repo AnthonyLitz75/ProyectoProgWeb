@@ -1,0 +1,210 @@
+
+html[data-theme="dark"] .admin-sidebar {
+    background: #171011;
+    border-right: 1px solid #2e2224;
+}
+
+html[data-theme="dark"] .admin-login-card,
+html[data-theme="dark"] .admin-kpi-card,
+html[data-theme="dark"] .admin-order-card,
+html[data-theme="dark"] .admin-table-wrap,
+html[data-theme="dark"] .admin-form-card,
+html[data-theme="dark"] .admin-registered-dishes-card {
+    background-color: var(--color-dark-bg);
+    border-color: var(--color-dark-surface-2);
+    color: #e8dede;
+}
+
+html[data-theme="dark"] .admin-platos-heading,
+html[data-theme="dark"] .admin-form-group label,
+html[data-theme="dark"] .registered-dish-info h4 {
+    color: var(--color-border-cream);
+}
+
+html[data-theme="dark"] .admin-form-group input[type="text"],
+html[data-theme="dark"] .admin-form-group input[type="number"],
+html[data-theme="dark"] .admin-form-group select,
+html[data-theme="dark"] .admin-form-group textarea,
+html[data-theme="dark"] .admin-file-box {
+    background-color: #161111;
+    border-color: var(--color-dark-border);
+    color: var(--color-border-cream);
+}
+
+html[data-theme="dark"] .admin-file-box input[type="file"] {
+    color: #d6c8c8;
+}
+
+html[data-theme="dark"] .registered-dish-item {
+    background-color: var(--color-dark-card);
+    border-color: var(--color-dark-surface-alt);
+}
+
+html[data-theme="dark"] .registered-dish-info p {
+    color: var(--color-dark-muted);
+}
+
+html[data-theme="dark"] .admin-topbar h1,
+html[data-theme="dark"] .admin-section-header h2,
+html[data-theme="dark"] .kpi-value,
+html[data-theme="dark"] .admin-order-client,
+html[data-theme="dark"] .admin-login-brand h2,
+html[data-theme="dark"] .admin-field label {
+    color: var(--color-border-cream);
+}
+
+html[data-theme="dark"] .admin-topbar-sub,
+html[data-theme="dark"] .admin-section-header p,
+html[data-theme="dark"] .kpi-label,
+html[data-theme="dark"] .admin-login-brand p,
+html[data-theme="dark"] .admin-stage-label {
+    color: var(--color-dark-muted);
+}
+
+html[data-theme="dark"] .admin-field input {
+    background: #161111;
+    border-color: var(--color-dark-border);
+    color: var(--color-border-cream);
+}
+
+html[data-theme="dark"] .admin-login-hint {
+    background: #261d1d;
+    border-color: #443333;
+    color: var(--color-sand);
+}
+
+html[data-theme="dark"] .admin-login-hint code {
+    background: #161111;
+    color: var(--color-gold);
+}
+
+html[data-theme="dark"] .admin-dark-btn {
+    background: var(--color-dark-card);
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+}
+
+html[data-theme="dark"] .admin-live-indicator {
+    background: rgba(28, 163, 80, 0.18);
+    color: #62e093;
+}
+
+html[data-theme="dark"] .kpi-icon--gold {
+    background: rgba(229, 179, 130, 0.15);
+}
+
+html[data-theme="dark"] .kpi-icon--wine {
+    background: rgba(133, 24, 42, 0.28);
+}
+
+html[data-theme="dark"] .kpi-icon--green {
+    background: rgba(28, 163, 80, 0.18);
+}
+
+html[data-theme="dark"] .kpi-icon--blue {
+    background: rgba(59, 130, 246, 0.18);
+}
+
+html[data-theme="dark"] .admin-order-items,
+html[data-theme="dark"] .admin-table th {
+    background-color: var(--color-dark-card);
+    color: var(--color-sand);
+}
+
+html[data-theme="dark"] .admin-order-items li {
+    border-color: var(--color-dark-surface-alt);
+}
+
+html[data-theme="dark"] .admin-item-note,
+html[data-theme="dark"] .admin-order-total {
+    color: var(--color-gold);
+}
+
+html[data-theme="dark"] .admin-payment-tag,
+html[data-theme="dark"] .admin-cat-pill {
+    background: #2d2323;
+    color: var(--color-gold);
+}
+
+
+html[data-theme="dark"] .admin-table td {
+    border-color: #2e2424;
+}
+
+html[data-theme="dark"] .admin-stage-btn,
+html[data-theme="dark"] .res-act-btn,
+html[data-theme="dark"] .admin-btn-outline {
+    background: #282020;
+    border-color: #3d3030;
+    color: var(--color-gold);
+}
+
+html[data-theme="dark"] .admin-stage-btn.is-current {
+    background: var(--color-brand-primary);
+    border-color: var(--color-gold);
+    color: var(--color-white);
+}
+
+html[data-theme="dark"] .admin-stock-stepper {
+    border-color: #3d3030;
+    background: #171212;
+}
+
+html[data-theme="dark"] .stock-step-btn {
+    color: var(--color-gold);
+}
+
+html[data-theme="dark"] .stock-step-btn:hover {
+    background: #2d2323;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+    .admin-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-sidebar {
+        position: static;
+        height: auto;
+    }
+
+    .admin-kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    .admin-kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-main {
+        padding: 18px 16px 40px;
+    }
+}
+
+/* ==========================================================================
+   IMPECCABLE DESIGN SKILL POLISH (Exclusivo para el Panel Administrador)
+   · Tipografía editorial y técnica: Fraunces + Plus Jakarta Sans + JetBrains Mono
+   · Iconografía vectorial SVG en lugar de emojis
+   · Profundidad de superficies multicapa y micro-interacciones táctiles
+   ========================================================================== */
+.admin-body,
+.admin-nav-btn,
+.admin-logout-btn,
+.admin-btn-primary,
+.admin-btn-outline,
+.admin-btn-save-dish,
+.admin-stage-btn,
+.admin-paid-toggle-btn,
+.admin-toggle-stock-btn,
+.res-act-btn,
+.admin-field input,
+.admin-form-group input[type="text"],
+.admin-form-group input[type="number"],
+.admin-form-group select,
+.admin-form-group textarea,
+.admin-file-box input[type="file"] {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}

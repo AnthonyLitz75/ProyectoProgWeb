@@ -1,0 +1,221 @@
+
+.dish-modal-backdrop.modal--open {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.dish-modal {
+    position: relative;
+    background: var(--color-white);
+    border-radius: var(--radius-card);
+    max-width: 520px;
+    width: 100%;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    transform: translateY(18px) scale(0.95);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dish-modal.dish-modal--customizer {
+    max-width: 840px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.dish-modal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+}
+
+.dish-modal-left {
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #eee4db;
+}
+
+.dish-modal-info-box {
+    padding: 20px 24px 24px;
+    font-family: var(--font-sans);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.dish-modal-right {
+    padding: 24px 26px;
+    background: #fdfaf7;
+    font-family: var(--font-sans);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-height: 88vh;
+    overflow-y: auto;
+}
+
+
+.customizer-main-title {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    color: var(--color-ink);
+    margin: 0 0 2px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--color-gold);
+}
+
+.custom-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.custom-group-title {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--color-brand-primary);
+    margin-bottom: 2px;
+}
+
+.custom-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--color-white);
+    border: 1.5px solid #e9dfd5;
+    border-radius: 9px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    font-size: 0.83rem;
+}
+
+.custom-option:hover {
+    border-color: #c99b6b;
+    background: #fffcf8;
+}
+
+.custom-option:has(input:checked) {
+    border-color: var(--color-brand-primary);
+    background: #fdf3f4;
+    box-shadow: 0 2px 8px rgba(133, 24, 42, 0.08);
+}
+
+.custom-option input[type="radio"],
+.custom-option input[type="checkbox"] {
+    accent-color: var(--color-brand-primary);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    margin: 0;
+}
+
+.custom-option-label {
+    flex: 1;
+    color: var(--color-ink);
+    font-weight: 500;
+}
+
+.custom-option-price {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-brand-primary);
+    white-space: nowrap;
+}
+
+.custom-option-tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #7a6a5e;
+    background: #f3ece4;
+    padding: 2px 8px;
+    border-radius: var(--radius-xl);
+}
+
+.cart-item-custom {
+    font-size: 0.74rem;
+    color: #7a5c5f;
+    background: #f9f2ec;
+    border-left: 2.5px solid var(--color-gold);
+    padding: 3px 7px;
+    margin: 3px 0 5px;
+    border-radius: var(--radius-xs);
+    line-height: 1.35;
+}
+
+@media (max-width: 740px) {
+    .dish-modal-grid {
+        grid-template-columns: 1fr;
+    }
+    .dish-modal-left {
+        border-right: none;
+        border-bottom: 1px solid #eee4db;
+    }
+    .dish-modal-right {
+        max-height: none;
+    }
+}
+
+.dish-modal-backdrop.modal--open .dish-modal {
+    transform: translateY(0) scale(1);
+}
+
+.dish-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 5;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(59, 34, 37, 0.85);
+    color: var(--color-white);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.dish-modal-close:hover {
+    background: var(--color-brand-primary);
+    transform: scale(1.08);
+}
+
+.dish-modal-img-wrap {
+    position: relative;
+    width: 100%;
+    height: 260px;
+    background: var(--color-cream);
+    overflow: hidden;
+}
+
+.dish-modal-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.dish-modal-badge {
+    position: absolute;
+    bottom: 14px;
+    left: 16px;
+    background: rgba(59, 34, 37, 0.9);
+    color: var(--color-gold);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+.dish-modal-content {
+    padding: 24px 26px 26px;
+    font-family: var(--font-sans);
+}

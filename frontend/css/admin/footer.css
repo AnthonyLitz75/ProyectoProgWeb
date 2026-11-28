@@ -1,0 +1,154 @@
+/* ==========================================================================
+   PIE DE PÁGINA (FOOTER) DEL PANEL DE ADMINISTRACIÓN
+   ========================================================================== */
+.admin-footer {
+    margin-top: 44px;
+    padding: 28px 30px 22px;
+    background: linear-gradient(135deg, var(--color-ink-deep) 0%, #1c0d10 100%);
+    color: #e6d7c8;
+    border-radius: var(--radius-card);
+    border-top: 3px solid var(--color-gold);
+    box-shadow: 0 12px 32px rgba(28, 13, 16, 0.16);
+    font-family: var(--font-admin-sans);
+}
+
+.admin-footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.1fr 1.2fr;
+    gap: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(229, 179, 130, 0.2);
+}
+
+.admin-footer-brand-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.admin-footer-brand-head img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+}
+
+.admin-footer-brand-head strong {
+    display: block;
+    font-family: var(--font-admin-serif);
+    font-size: 1.08rem;
+    color: var(--color-gold);
+    letter-spacing: 0.04em;
+}
+
+.admin-footer-brand-head span {
+    display: block;
+    font-size: 0.73rem;
+    color: var(--color-sand);
+}
+
+.admin-footer-brand p {
+    margin: 0;
+    font-size: 0.79rem;
+    line-height: 1.55;
+    color: var(--color-sand);
+}
+
+.admin-footer-col h4 {
+    margin: 0 0 12px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    color: var(--color-gold);
+    text-transform: uppercase;
+}
+
+.admin-footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 0.8rem;
+    color: #dfd0c4;
+}
+
+.admin-footer-col ul a {
+    color: #dfd0c4;
+    text-decoration: none;
+    transition: color 0.18s ease, transform 0.18s ease;
+    display: inline-block;
+}
+
+.admin-footer-col ul a:hover {
+    color: var(--color-gold);
+    transform: translateX(3px);
+}
+
+.admin-footer-status-box {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(229, 179, 130, 0.22);
+    border-radius: var(--radius-xl);
+    padding: 12px 14px;
+}
+
+.admin-footer-status-box p {
+    margin: 8px 0 0;
+    font-size: 0.76rem;
+    line-height: 1.45;
+    color: var(--color-sand);
+}
+
+.admin-footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 16px;
+    font-size: 0.76rem;
+    color: #b9a596;
+}
+
+@media (max-width: 960px) {
+    .admin-footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    .admin-footer {
+        padding: 22px 18px 18px;
+    }
+
+    .admin-footer-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .admin-footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media print {
+    .admin-footer {
+        display: none !important;
+    }
+}
+
+/* ==========================================================================
+   PUNTOS 4 Y 5: META DIARIA DE VENTAS, DISTRIBUCIÓN DE PAGO Y ETIQUETA CHEF
+   ========================================================================== */
+.admin-chef-pill {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--color-ink) 0%, var(--color-brand-primary) 100%);
+    color: #f3cf98;
+    border: 1px solid var(--color-gold);
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: var(--radius-pill);
+}

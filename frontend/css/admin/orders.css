@@ -1,0 +1,205 @@
+
+.admin-order-card {
+    background: var(--color-white);
+    border: 1.5px solid var(--color-border-linen);
+    border-left: 5px solid var(--color-brand-primary);
+    border-radius: var(--radius-xl);
+    padding: 18px 20px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.admin-order-card.stage-3 {
+    border-left-color: #1f7a44;
+}
+
+.admin-order-card.is-order-cancelled {
+    border-left-color: #d32f2f;
+    background: #fff9f9;
+    opacity: 0.92;
+}
+
+.admin-cancelled-badge {
+    display: inline-block;
+    background: #fde8e8;
+    color: var(--color-danger);
+    border: 1px solid #f5b5b5;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    margin-left: 8px;
+    letter-spacing: 0.4px;
+}
+
+.is-total-cancelled {
+    text-decoration: line-through;
+    color: #9e8c8e !important;
+}
+
+.admin-paid-toggle-btn {
+    padding: 5px 10px;
+    border-radius: var(--radius-md);
+    font-family: var(--font-sans);
+    font-size: 0.73rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.admin-paid-toggle-btn.is-paid {
+    background: #e6f6ec;
+    color: var(--reserve-color);
+    border: 1px solid #a7dfbe;
+}
+
+.admin-paid-toggle-btn.is-unpaid {
+    background: #fdf5e6;
+    color: #b26b15;
+    border: 1px solid #edd09b;
+}
+
+.admin-paid-toggle-btn:hover {
+    transform: translateY(-1px);
+}
+
+.admin-stage-btn--paid {
+    border-color: #a7dfbe;
+    color: var(--reserve-color);
+    background: #f2fbf6;
+}
+
+.admin-stage-btn--paid:hover,
+.admin-stage-btn--paid.is-paid-active {
+    background: var(--reserve-color) !important;
+    border-color: var(--reserve-color) !important;
+    color: var(--color-white) !important;
+}
+
+.admin-order-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.admin-order-code {
+    display: inline-block;
+    background: var(--color-ink);
+    color: var(--color-gold);
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: var(--radius-xl);
+    margin-right: 8px;
+}
+
+.admin-order-client {
+    font-size: 0.95rem;
+    color: var(--color-ink);
+    margin-right: 10px;
+}
+
+.admin-order-time {
+    font-size: 0.78rem;
+    color: #887778;
+}
+
+.admin-order-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-payment-tag {
+    font-size: 0.76rem;
+    font-weight: 600;
+    background: #f5ede4;
+    color: #5b4638;
+    padding: 4px 10px;
+    border-radius: var(--radius-md);
+}
+
+.admin-order-total {
+    font-size: 1.1rem;
+    color: var(--color-brand-primary);
+}
+
+.admin-order-items {
+    list-style: none;
+    padding: 10px 14px;
+    margin: 0 0 14px;
+    background: var(--color-cream-tint);
+    border-radius: var(--radius-md);
+    font-size: 0.84rem;
+}
+
+.admin-order-items li {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px dashed #e6dbd0;
+}
+
+.admin-order-items li:last-child {
+    border-bottom: none;
+}
+
+.admin-item-note {
+    color: var(--color-brand-primary);
+    font-size: 0.78rem;
+}
+
+.admin-order-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.admin-stage-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--color-ink-soft);
+}
+
+.admin-stage-group {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.admin-stage-btn {
+    padding: 7px 12px;
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--color-border-warm);
+    background: var(--color-white);
+    color: var(--color-ink-brown);
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.admin-stage-btn:hover {
+    border-color: var(--color-brand-primary);
+}
+
+
+.admin-stage-btn.is-current {
+    background: var(--color-brand-primary);
+    border-color: var(--color-brand-primary);
+    color: var(--color-white);
+}
+
+/* Tablas (Stock y Reservas) */
+.admin-table-wrap {
+    background: var(--color-white);
+    border: 1px solid var(--color-border-linen);
+    border-radius: var(--radius-2xl);
+    overflow-x: auto;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}

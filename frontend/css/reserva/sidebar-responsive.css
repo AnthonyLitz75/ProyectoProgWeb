@@ -1,0 +1,139 @@
+
+.sidebar-image-card {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-image-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+}
+
+.sidebar-image-card .image-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 15px 20px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+    color: var(--color-white);
+}
+
+.sidebar-image-card .image-caption h4 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.2em;
+    letter-spacing: 1px;
+}
+
+.sidebar-image-card .image-caption p {
+    margin: 3px 0 0 0;
+    font-size: 0.85em;
+    color: #dddddd;
+}
+
+
+.info-card {
+    background: var(--color-white);
+    padding: 28px 24px;
+    border-radius: var(--radius-lg);
+    border: 1px solid #eaeaea;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+.info-card h3 {
+    font-family: var(--font-serif);
+    font-size: 1.3em;
+    color: var(--color-ink);
+    margin: 0 0 20px 0;
+    border-bottom: 2px solid var(--color-brand-primary);
+    padding-bottom: 8px;
+    display: inline-block;
+}
+
+.info-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.info-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 14px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.info-list li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.info-icon-img {
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    background-color: #fbf3e8;
+    border-radius: var(--radius-lg);
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.info-list li:hover .info-icon-img {
+    transform: scale(1.05);
+    background-color: #f5e8d5;
+}
+
+.info-list strong {
+    display: block;
+    color: var(--color-ink);
+    font-size: 0.98em;
+    font-family: var(--font-sans);
+    margin-bottom: 4px;
+}
+
+.info-list p {
+    margin: 0;
+    font-size: 0.9em;
+    color: #666666;
+    line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   5. RESPONSIVIDAD ESPECÍFICA DE RESERVAS
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .reservation-grid {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .reservation-card.form-box,
+    .reservation-sidebar {
+        flex: none;
+        min-width: 0;
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .reservation-card.form-box {
+        padding: 28px 18px;
+    }
+
+    .btn-reserve-submit {
+        letter-spacing: 1px;
+        padding: 16px 12px;
+    }
+}

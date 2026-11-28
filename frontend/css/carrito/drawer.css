@@ -1,0 +1,279 @@
+/* ==========================================================================
+   carrito.css  –  Estilos del carrito de pedidos (El Intipalka)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   BOTÓN FLOTANTE DEL CARRITO (esquina inferior derecha)
+   -------------------------------------------------------------------------- */
+.cart-fab {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 1000;
+    background: var(--color-ink);
+    color: var(--color-white);
+    border: none;
+    border-radius: 50px;
+    padding: 14px 22px;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+    transition: background 0.25s, transform 0.2s;
+}
+
+.cart-fab:hover {
+    background: var(--color-wine-mid);
+    transform: translateY(-2px);
+}
+
+/* Contador de ítems (badge) */
+.cart-fab-badge {
+    background: var(--color-gold);
+    color: var(--color-ink);
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.cart-fab-badge[data-count="0"] {
+    display: none;
+}
+
+/* Icono SVG del carrito */
+.cart-fab svg {
+    flex-shrink: 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   PANEL LATERAL DEL CARRITO (drawer)
+   -------------------------------------------------------------------------- */
+.cart-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 380px;
+    max-width: 95vw;
+    background: var(--color-white);
+    z-index: 1100;
+    box-shadow: -6px 0 30px rgba(0,0,0,0.25);
+    display: flex;
+    flex-direction: column;
+    transform: translateX(110%);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cart-drawer.cart-drawer--open {
+    transform: translateX(0);
+}
+
+/* Overlay oscuro detrás del panel */
+.cart-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 1050;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.cart-overlay.cart-overlay--visible {
+    opacity: 1;
+    pointer-events: all;
+}
+
+
+/* Encabezado del panel */
+.cart-header {
+    background: var(--color-ink);
+    color: var(--color-white);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+}
+
+.cart-header h2 {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+.cart-close-btn {
+    background: none;
+    border: none;
+    color: var(--color-white);
+    font-size: 1.6rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 4px 8px;
+    border-radius: var(--radius-xs);
+    transition: background 0.2s;
+}
+
+.cart-close-btn:hover {
+    background: rgba(255,255,255,0.15);
+}
+
+
+/* Lista de ítems */
+.cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Estado vacío */
+.cart-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    gap: 12px;
+    color: #888;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    text-align: center;
+    padding: 20px;
+}
+
+.cart-empty svg {
+    opacity: 0.3;
+}
+
+
+/* Fila de cada ítem */
+.cart-item {
+    display: grid;
+    grid-template-columns: 60px 1fr auto;
+    gap: 12px;
+    align-items: center;
+    padding: 12px;
+    border-radius: var(--radius-lg);
+    background: var(--color-cream-warm);
+    border: 1px solid #f0e8df;
+    animation: slideIn 0.25s ease;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+.cart-item-img {
+    width: 60px;
+    height: 60px;
+    border-radius: var(--radius-md);
+    object-fit: cover;
+}
+
+.cart-item-name {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    margin: 0 0 4px 0;
+    line-height: 1.3;
+}
+
+.cart-item-price {
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    color: #9b6b3c;
+    font-weight: 500;
+}
+
+/* Controles de cantidad */
+.cart-item-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.qty-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--color-white);
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    padding: 3px 8px;
+}
+
+.qty-btn {
+    background: none;
+    border: none;
+    color: var(--color-ink);
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background 0.15s;
+    padding: 0;
+    line-height: 1;
+}
+
+
+.qty-btn:hover {
+    background: #f0e8df;
+}
+
+.qty-value {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    min-width: 18px;
+    text-align: center;
+}
+
+.cart-item-remove {
+    background: none;
+    border: none;
+    color: #c0392b;
+    font-size: 0.75rem;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    text-decoration: underline;
+    padding: 0;
+    transition: color 0.2s;
+}
+
+.cart-item-remove:hover {
+    color: #922b21;
+}
+
+
+/* Pie del panel: total + botón */
+.cart-footer {
+    padding: 20px 24px;
+    border-top: 1px solid #e8e0d8;
+    background: var(--color-cream-warm);
+    flex-shrink: 0;
+}

@@ -1,0 +1,161 @@
+
+.admin-tables-map-legend {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-ink-muted);
+}
+
+.map-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.map-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+.map-dot--libre     { background: var(--color-success); }
+.map-dot--reservada { background: var(--color-warning); }
+.map-dot--ocupada   { background: var(--color-brand-primary); }
+
+.admin-tables-floor-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.table-floor-item {
+    border-radius: var(--radius-xl);
+    padding: 14px;
+    text-align: left;
+    cursor: pointer;
+    font-family: var(--font-admin-sans);
+    border: 1.5px solid #e2d5c8;
+    background: var(--color-cream-tint);
+    transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.table-floor-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(43, 22, 25, 0.1);
+}
+
+.table-floor--libre {
+    background: #f3fbf6;
+    border-color: #a7dfbe;
+}
+.table-floor--reservada {
+    background: #fffbeb;
+    border-color: #f5d08a;
+}
+.table-floor--ocupada {
+    background: #fdf2f4;
+    border-color: #e9b3bc;
+}
+
+.table-floor-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.table-floor-name {
+    font-size: 0.92rem;
+    color: var(--color-ink-deep);
+    font-family: var(--font-mono);
+}
+
+.table-floor-seats {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--color-ink-soft);
+    background: rgba(255, 255, 255, 0.75);
+    padding: 2px 7px;
+    border-radius: var(--radius-pill);
+}
+
+.admin-table-num-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #fdf3e3;
+    color: #92400e;
+    border: 1px solid #f5d08a;
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    margin-right: 6px;
+}
+
+.table-floor-guest {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    background: rgba(255, 255, 255, 0.72);
+    border-radius: 7px;
+    padding: 4px 8px;
+    margin: 2px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+html[data-theme="dark"] .admin-table-num-badge {
+    background: rgba(217, 119, 6, 0.22);
+    border-color: rgba(245, 158, 11, 0.45);
+    color: #fcd34d;
+}
+
+html[data-theme="dark"] .table-floor-guest {
+    background: rgba(0, 0, 0, 0.28);
+    color: var(--color-border-cream);
+}
+
+.table-floor-zone {
+    font-size: 0.75rem;
+    color: var(--color-ink-soft);
+}
+
+.table-floor-badge {
+    display: inline-block;
+    font-size: 0.71rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+}
+
+.table-floor--libre .table-floor-badge {
+    background: var(--color-success);
+    color: var(--color-white);
+}
+.table-floor--reservada .table-floor-badge {
+    background: var(--color-warning);
+    color: var(--color-white);
+}
+.table-floor--ocupada .table-floor-badge {
+    background: var(--color-brand-primary);
+    color: var(--color-white);
+}
+
+/* ==========================================================================
+   PUNTO 3, 4 Y 5: EDICIÓN DE PRECIO, EXPORTACIÓN CSV Y RESEÑAS
+   ========================================================================== */
+.admin-price-edit-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}

@@ -1,0 +1,219 @@
+/* ==========================================================================
+   EL INTIPALKA - ESTILOS DE LA CARTA / MENÚ (menu.css)
+   Descripción: Estilos específicos para menu.html (Hero del Menú,
+   Categorías, Cuadrícula de Platos, Carrusel interactivo y Tarjetas gastronómicas).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. ENCABEZADO / HERO DE LA CARTA
+   -------------------------------------------------------------------------- */
+.menu-hero {
+    text-align: center;
+    padding: 50px 20px 30px 20px;
+    background-color: #eee9e0;
+}
+
+.menu-hero-desc {
+    max-width: 600px;
+    margin: 10px auto 0 auto;
+    color: #666666;
+    font-style: italic;
+}
+
+/* --------------------------------------------------------------------------
+   2. CONTENEDOR Y CATEGORÍAS DEL MENÚ
+   -------------------------------------------------------------------------- */
+.menu-container {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 40px 20px 60px 20px;
+}
+
+/* Barra de filtros por categoría y buscador en tiempo real */
+.menu-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 36px;
+    padding: 16px 20px;
+    background: var(--color-white);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 4px 16px rgba(59, 34, 37, 0.06);
+}
+
+.menu-filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.menu-filter-btn {
+    padding: 9px 18px;
+    border: 1.5px solid var(--color-ink);
+    border-radius: 50px;
+    background: transparent;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s, transform 0.15s;
+}
+
+.menu-filter-btn:hover {
+    background: rgba(59, 34, 37, 0.08);
+}
+
+.menu-filter-btn.active {
+    background: var(--color-ink);
+    color: var(--color-white);
+}
+
+.menu-filter-btn--fav {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-color: var(--color-brand-primary);
+    color: var(--color-brand-primary);
+}
+
+.menu-filter-btn--fav.active {
+    background: var(--color-brand-primary);
+    border-color: var(--color-brand-primary);
+    color: var(--color-white);
+}
+
+.fav-count-badge {
+    background: rgba(133, 24, 42, 0.14);
+    color: inherit;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 20px;
+}
+
+.menu-filter-btn--fav.active .fav-count-badge {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.menu-search-sort-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 380px;
+    justify-content: flex-end;
+}
+
+.menu-search-box {
+    flex: 1 1 220px;
+    max-width: 310px;
+}
+
+.menu-search-box input {
+    width: 100%;
+    padding: 10px 16px;
+    border: 1.5px solid #dfd5d7;
+    border-radius: 50px;
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    background: #fcfaf9;
+    color: #333;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.menu-search-box input:focus {
+    border-color: var(--color-brand-primary);
+    box-shadow: 0 0 0 3px rgba(133, 24, 42, 0.12);
+}
+
+.menu-sort-box select {
+    padding: 10px 16px;
+    border: 1.5px solid var(--color-ink);
+    border-radius: 50px;
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    font-weight: 600;
+    background: #fcfaf9;
+    color: var(--color-ink);
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.menu-sort-box select:hover,
+.menu-sort-box select:focus {
+    border-color: var(--color-brand-primary);
+    background: var(--color-white);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.menu-no-results {
+    text-align: center;
+    padding: 32px 20px;
+    background: var(--color-cream-warm);
+    border: 1px dashed #d8c7b8;
+    border-radius: var(--radius-xl);
+    color: #666;
+    font-size: 0.95rem;
+    margin-bottom: 30px;
+}
+
+/* Cuando se está buscando texto, las páginas del carrusel se aplanan en cuadrícula */
+.carousel-track--searching {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+    gap: 25px;
+    overflow: visible;
+}
+
+.carousel-track--searching .carousel-page {
+    display: contents !important;
+}
+
+.carousel-track--searching .carousel-arrow {
+    display: none !important;
+}
+
+.menu-category {
+    margin-bottom: var(--section-space);
+}
+
+.category-title {
+    font-size: 1.8em;
+    color: #452f2f;
+    border-bottom: 2px solid #452f2f;
+    padding-bottom: 8px;
+    margin-bottom: var(--section-heading-gap);
+}
+
+/* Cuadrícula estándar para platos (Entradas y Postres) */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+    gap: 25px;
+}
+
+/* --------------------------------------------------------------------------
+   3. CARRUSEL DE PLATOS (SCROLL SNAP 100% CSS)
+   -------------------------------------------------------------------------- */
+.carousel-container {
+    position: relative;
+    width: 100%;
+    margin-bottom: 20px;
+    overflow: hidden;
+}

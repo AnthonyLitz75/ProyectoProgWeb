@@ -1,0 +1,8 @@
+/* Modularización por responsabilidad de index.css */
+@import url("./shared/variables.css");
+@import url("./home/hero-history.css");
+@import url("./home/gastronomy.css");
+@import url("./home/wine-tour.css");
+@import url("./home/testimonials.css");
+@import url("./home/contact.css");
+@import url("./home/responsive.css");

@@ -1,0 +1,159 @@
+
+.cart-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    font-family: var(--font-sans);
+}
+
+.cart-total-label {
+    font-size: 0.9rem;
+    color: #666;
+    font-weight: 500;
+}
+
+.cart-total-amount {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-ink);
+}
+
+.cart-checkout-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: var(--color-ink);
+    color: var(--color-white);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-align: center;
+    text-decoration: none;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background 0.25s;
+}
+
+.cart-checkout-btn:hover {
+    background: var(--color-wine-mid);
+}
+
+.cart-checkout-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+.cart-clear-btn {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    background: none;
+    color: #c0392b;
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 500;
+    border: 1px solid #c0392b;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.cart-clear-btn:hover {
+    background: #c0392b;
+    color: var(--color-white);
+}
+
+
+/* --------------------------------------------------------------------------
+   BOTÓN "AGREGAR AL PEDIDO" en cada dish-card
+   -------------------------------------------------------------------------- */
+.btn-add-cart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: auto;           /* siempre al fondo de la tarjeta */
+    padding: 10px 14px;
+    width: 100%;
+    background: var(--color-ink);
+    color: var(--color-white);
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 600;
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, transform 0.15s;
+    letter-spacing: 0.5px;
+    box-sizing: border-box;
+}
+
+.btn-add-cart:hover {
+    background: var(--color-wine-mid);
+    border-color: var(--color-wine-mid);
+    transform: translateY(-1px);
+}
+
+/* Estado "agregado" (feedback rápido) */
+.btn-add-cart.btn-add-cart--added {
+    background: var(--color-green-bright);
+    border-color: var(--color-green-bright);
+}
+
+
+/* --------------------------------------------------------------------------
+   TOAST / NOTIFICACIÓN RÁPIDA
+   -------------------------------------------------------------------------- */
+.cart-toast {
+    position: fixed;
+    bottom: 90px;
+    right: 28px;
+    z-index: 1200;
+    background: var(--color-ink);
+    color: var(--color-white);
+    padding: 12px 20px;
+    border-radius: var(--radius-md);
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    font-weight: 500;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+}
+
+.cart-toast.cart-toast--visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.cart-toast-icon {
+    color: var(--color-gold);
+    font-size: 1.1rem;
+}
+
+
+/* --------------------------------------------------------------------------
+   MODAL CONFIRMACIÓN DEL PEDIDO
+   -------------------------------------------------------------------------- */
+.order-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 1300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}

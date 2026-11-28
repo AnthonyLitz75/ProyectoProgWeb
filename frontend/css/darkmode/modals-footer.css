@@ -1,0 +1,270 @@
+
+html[data-theme="dark"] .dish-modal-header h3,
+html[data-theme="dark"] .promo-modal-body h3 {
+    color: var(--dm-text-heading);
+}
+
+html[data-theme="dark"] .dish-modal-desc,
+html[data-theme="dark"] .promo-modal-body p {
+    color: var(--dm-text-muted);
+}
+
+html[data-theme="dark"] .dish-modal-pairing {
+    background: #271f1f;
+}
+
+html[data-theme="dark"] .dish-modal-pairing strong {
+    color: var(--dm-text-heading);
+}
+
+html[data-theme="dark"] .dish-modal-pairing p {
+    color: var(--dm-text-muted);
+}
+
+html[data-theme="dark"] .dish-modal-qty {
+    border-color: var(--dm-border);
+}
+
+html[data-theme="dark"] .dish-modal-qty button,
+html[data-theme="dark"] .dish-modal-qty span,
+html[data-theme="dark"] .promo-btn-secondary {
+    color: var(--dm-text-heading);
+}
+
+html[data-theme="dark"] .dish-modal-qty button:hover {
+    background: #332626;
+}
+
+html[data-theme="dark"] .dish-modal-left {
+    border-color: var(--dm-border);
+}
+
+html[data-theme="dark"] .dish-modal-right {
+    background: #171313;
+}
+
+html[data-theme="dark"] .customizer-main-title {
+    color: var(--dm-text-heading);
+    border-color: var(--color-gold);
+}
+
+html[data-theme="dark"] .custom-group-title {
+    color: var(--color-gold);
+}
+
+html[data-theme="dark"] .custom-option {
+    background: #231c1c;
+    border-color: var(--dm-border);
+}
+
+html[data-theme="dark"] .custom-option:hover {
+    border-color: var(--color-gold);
+    background: #2b2222;
+}
+
+html[data-theme="dark"] .custom-option:has(input:checked) {
+    border-color: var(--color-gold);
+    background: #312325;
+}
+
+html[data-theme="dark"] .custom-option-label {
+    color: var(--dm-text);
+}
+
+html[data-theme="dark"] .custom-option-price {
+    color: var(--color-gold);
+}
+
+html[data-theme="dark"] .custom-option-tag {
+    background: var(--color-dark-surface-2);
+    color: var(--color-sand);
+}
+
+html[data-theme="dark"] .cart-item-custom {
+    background: #2a2121;
+    color: #d4c2b4;
+    border-left-color: var(--color-gold);
+}
+
+html[data-theme="dark"] .payment-method-box {
+    background: #221b1b;
+    border-color: var(--dm-border);
+}
+
+html[data-theme="dark"] .payment-method-title {
+    color: var(--dm-text-heading);
+}
+
+html[data-theme="dark"] .payment-pill {
+    background: #181313;
+    border-color: var(--dm-border);
+    color: var(--dm-text-muted);
+}
+
+html[data-theme="dark"] .payment-pill:hover {
+    border-color: var(--color-gold);
+    color: var(--dm-text);
+}
+
+html[data-theme="dark"] .payment-pill.active,
+html[data-theme="dark"] .payment-pill:has(input:checked) {
+    background: var(--color-gold);
+    border-color: var(--color-gold);
+    color: var(--color-ink-deep);
+}
+
+html[data-theme="dark"] .payment-helper-msg {
+    color: var(--dm-text-muted);
+}
+
+html[data-theme="dark"] .tracker-body {
+    background: #191414;
+    color: var(--dm-text);
+}
+
+html[data-theme="dark"] .tracker-meta-bar,
+html[data-theme="dark"] .tracker-items-box {
+    background: #231c1c;
+    border-color: var(--dm-border);
+}
+
+html[data-theme="dark"] .tracker-meta-item strong,
+html[data-theme="dark"] .tracker-items-title,
+html[data-theme="dark"] .tracker-step-info h4 {
+    color: var(--dm-text-heading);
+}
+
+html[data-theme="dark"] .tracker-step {
+    background: #221b1b;
+    border-color: var(--dm-border);
+}
+
+html[data-theme="dark"] .tracker-step.is-completed {
+    background: #192920;
+    border-color: #2c593e;
+}
+
+html[data-theme="dark"] .tracker-step.is-active {
+    background: #2c1d20;
+    border-color: var(--color-gold);
+}
+
+html[data-theme="dark"] .tracker-manual-hint {
+    background: #2b1d1f;
+    color: var(--color-gold);
+    border-left-color: var(--color-gold);
+}
+
+html[data-theme="dark"] .tracker-step-info p,
+html[data-theme="dark"] .tracker-items-list li {
+    color: var(--dm-text-muted);
+    border-color: var(--dm-border);
+}
+
+html[data-theme="dark"] .promo-item {
+    background: #271f1f;
+    border-color: var(--dm-border);
+}
+
+html[data-theme="dark"] .promo-item-info h4 {
+    color: var(--dm-text-heading);
+}
+
+html[data-theme="dark"] .promo-item-info p {
+    color: var(--dm-text-muted);
+}
+
+html[data-theme="dark"] .promo-tag {
+    color: var(--color-gold);
+    background: rgba(229, 179, 130, 0.14);
+}
+
+html[data-theme="dark"] .menu-controls,
+html[data-theme="dark"] .confirmation-summary-box,
+html[data-theme="dark"] .menu-no-results {
+    background: var(--dm-bg-card);
+    border-color: var(--dm-border);
+    color: var(--dm-text);
+}
+
+html[data-theme="dark"] .menu-filter-btn {
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+}
+
+html[data-theme="dark"] .menu-filter-btn.active {
+    background: var(--color-gold);
+    color: var(--color-ink-deep);
+}
+
+html[data-theme="dark"] .menu-search-box input,
+html[data-theme="dark"] .menu-sort-box select {
+    background: var(--dm-bg-input);
+    border-color: var(--dm-border);
+    color: var(--dm-text);
+}
+
+html[data-theme="dark"] .confirmation-summary-list li {
+    color: var(--dm-text-muted);
+    border-color: var(--dm-border);
+}
+
+
+html[data-theme="dark"] .confirmation-summary-list li strong,
+html[data-theme="dark"] .confirmation-summary-box h4 {
+    color: var(--dm-text-heading);
+}
+
+html[data-theme="dark"] .voucher-header {
+    border-color: var(--dm-border);
+}
+
+html[data-theme="dark"] .voucher-code {
+    color: var(--color-gold);
+}
+
+html[data-theme="dark"] .voucher-copy-btn,
+html[data-theme="dark"] .voucher-status-pill {
+    background: rgba(229, 179, 130, 0.14);
+    border-color: rgba(229, 179, 130, 0.4);
+    color: var(--color-gold);
+}
+
+
+/* --- FOOTER (ya es oscuro, solo ajustes sutiles) --- */
+html[data-theme="dark"] .footer {
+    background-color: #0a0707;
+}
+
+html[data-theme="dark"] .footer-copyright {
+    background-color: #070404;
+}
+
+
+/* --- Transición suave al cambiar de tema --- */
+html {
+    transition:
+        background-color 0.4s ease,
+        color 0.4s ease;
+}
+
+body,
+.dish-card,
+.testimonial-card,
+.contact-content,
+.contact-form-container,
+.cart-drawer,
+.order-modal,
+.reservation-card,
+.info-card,
+.confirmation-card,
+.menu-hero,
+.gastronomy-section,
+.wine-tour-section,
+.testimonials-section {
+    transition:
+        background-color 0.4s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}

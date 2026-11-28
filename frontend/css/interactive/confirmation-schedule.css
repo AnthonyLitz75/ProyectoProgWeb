@@ -1,0 +1,208 @@
+
+.voucher-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px dashed #dcc8b4;
+}
+
+.voucher-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    color: #8c827a;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.voucher-code-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.voucher-code {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--color-brand-primary);
+    letter-spacing: 0.5px;
+}
+
+.voucher-copy-btn {
+    background: #fdf6e9;
+    border: 1px solid #dcc08e;
+    color: var(--color-brand-primary);
+    font-family: var(--font-sans);
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.voucher-copy-btn:hover {
+    background: #f5e6cc;
+    border-color: #c5a059;
+}
+
+.voucher-copy-btn.is-copied {
+    background: #e8f5e9;
+    border-color: var(--color-green-bright);
+    color: var(--reserve-color);
+}
+
+.voucher-status-pill {
+    display: inline-block;
+    background: #fdf6e9;
+    border: 1px solid #dcc08e;
+    color: #a67c2e;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: var(--radius-pill);
+}
+
+.confirmation-summary-box h4 {
+    margin: 0 0 12px;
+    color: var(--color-ink);
+    font-size: 0.95rem;
+}
+
+.confirmation-summary-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 8px 18px;
+}
+
+.confirmation-summary-list li {
+    font-size: 0.86rem;
+    color: #555;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px dashed #e6d8c8;
+    padding-bottom: 4px;
+}
+
+.confirmation-summary-list li strong {
+    color: var(--color-ink);
+}
+
+
+/* --------------------------------------------------------------------------
+   7. INDICADOR EN VIVO DE HORARIO DE ATENCIÓN (#contacto)
+   -------------------------------------------------------------------------- */
+.live-schedule-status {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(229, 179, 130, 0.25);
+    border-radius: var(--radius-xl);
+    padding: 14px 16px;
+    margin-bottom: 22px;
+    font-family: var(--font-sans);
+}
+
+.live-status-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.live-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    padding: 5px 12px;
+    border-radius: 50px;
+}
+
+.live-schedule-status.is-open .live-status-pill {
+    background: rgba(46, 204, 113, 0.18);
+    color: #6ee7a0;
+    border: 1px solid rgba(46, 204, 113, 0.45);
+}
+
+
+.live-schedule-status.is-closed .live-status-pill {
+    background: rgba(229, 179, 130, 0.16);
+    color: var(--color-gold);
+    border: 1px solid rgba(229, 179, 130, 0.4);
+}
+
+.live-pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.live-schedule-status.is-open .live-pulse-dot {
+    background: #2ecc71;
+    box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7);
+    animation: livePulseGreen 1.8s infinite;
+}
+
+.live-schedule-status.is-closed .live-pulse-dot {
+    background: var(--color-gold);
+}
+
+@keyframes livePulseGreen {
+    0%   { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7); }
+    70%  { box-shadow: 0 0 0 8px rgba(46, 204, 113, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); }
+}
+
+.live-clock {
+    font-size: 0.76rem;
+    color: #d6c8c8;
+    font-weight: 500;
+}
+
+.live-status-detail {
+    margin: 0;
+    font-size: 0.83rem;
+    color: #f3ecec !important;
+    line-height: 1.45;
+}
+
+/* Fila del día actual resaltada en la tabla de horarios */
+.schedule-row--today th,
+.schedule-row--today td {
+    color: var(--color-gold) !important;
+    font-weight: 700 !important;
+}
+
+.today-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 7px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    background: var(--color-gold);
+    color: var(--color-ink);
+    border-radius: var(--radius-xs);
+    vertical-align: middle;
+}
+
+/* --------------------------------------------------------------------------
+   8. WIDGET INTERACTIVO PARA ENVIAR RESEÑA (#testimonios <-> admin.html)
+   -------------------------------------------------------------------------- */
+.client-review-widget {
+    max-width: 860px;
+    margin: 34px auto 0;
+    padding: 0 20px;
+}

@@ -1,0 +1,11 @@
+/* Modularización por responsabilidad de carrito.css */
+@import url("./shared/variables.css");
+@import url("./carrito/drawer.css");
+@import url("./carrito/drawer-footer-actions.css");
+@import url("./carrito/checkout-modal.css");
+@import url("./carrito/dish-customizer.css");
+@import url("./carrito/dish-customizer-options.css");
+@import url("./carrito/stock-payment.css");
+@import url("./carrito/order-tracker.css");
+@import url("./carrito/order-tracker-steps.css");
+@import url("./carrito/coupons-qr-chef.css");

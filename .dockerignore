@@ -1,0 +1,14 @@
+.git
+.gitignore
+.vscode
+.agent
+.sonar
+docs
+reports
+reportes
+database
+backend/target
+frontend/node_modules
+frontend/tests
+frontend/playwright.config.mjs
+*.md

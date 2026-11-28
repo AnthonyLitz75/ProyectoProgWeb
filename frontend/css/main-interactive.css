@@ -1,0 +1,11 @@
+/* Modularización por responsabilidad de main-interactive.css */
+@import url("./shared/variables.css");
+@import url("./interactive/nav-carousels.css");
+@import url("./interactive/validation-utilities.css");
+@import url("./interactive/promo-modal.css");
+@import url("./interactive/confirmation-schedule.css");
+@import url("./interactive/reviews-widget.css");
+@import url("./interactive/reservation-lookup.css");
+@import url("./interactive/chat-widget.css");
+@import url("./interactive/chat-messages.css");
+@import url("./interactive/table-picker.css");

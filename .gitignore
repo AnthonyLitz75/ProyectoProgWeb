@@ -1,0 +1,33 @@
+# --- Secretos y variables de entorno (CRÍTICO) ---
+.env
+.env.*
+!.env.example
+
+# --- Backend (Java / Maven / Spring Boot) ---
+target/
+backend/target/
+*.jar
+*.war
+*.log
+
+# --- Frontend (Node / Playwright) ---
+node_modules/
+frontend/node_modules/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# --- Auditoría, reportes y herramientas locales ---
+.sonar/
+reportes/
+reports/
+*.exec
+
+# --- IDEs, agentes y sistema operativo ---
+.vscode/
+.idea/
+*.iml
+.agent/
+.DS_Store
+Thumbs.db

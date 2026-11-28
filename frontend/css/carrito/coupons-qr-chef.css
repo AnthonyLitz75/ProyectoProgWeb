@@ -1,0 +1,216 @@
+
+.cart-coupon-row {
+    display: flex;
+    gap: 8px;
+}
+
+.cart-coupon-row input {
+    flex: 1;
+    padding: 8px 11px;
+    border: 1.5px solid var(--color-border-warm);
+    border-radius: 7px;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    outline: none;
+}
+
+.cart-coupon-row input:focus {
+    border-color: var(--color-brand-primary);
+}
+
+.cart-coupon-row button {
+    padding: 8px 14px;
+    background: var(--color-ink);
+    color: var(--color-gold);
+    border: none;
+    border-radius: 7px;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.cart-coupon-row button:hover {
+    background: var(--color-brand-primary);
+    color: var(--color-white);
+}
+
+.cart-coupon-status {
+    margin: 6px 0 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.cart-coupon-status.is-ok {
+    color: var(--reserve-color);
+}
+
+.cart-coupon-status.is-error {
+    color: var(--color-danger);
+}
+
+/* ==========================================================================
+   PUNTO 2: PAGO CON CÓDIGO QR DE YAPE / PLIN EN EL MODAL DE CONFIRMACIÓN
+   ========================================================================== */
+.yape-plin-qr-box {
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: var(--radius-xl);
+    border: 1.5px solid #d8b4fe;
+    background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+}
+
+.yape-plin-qr-box[hidden] {
+    display: none !important;
+}
+
+.yape-plin-qr-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+.yape-plin-qr-frame {
+    padding: 6px;
+    background: var(--color-white);
+    border: 2px solid var(--color-digital);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 4px 12px rgba(126, 34, 206, 0.15);
+    display: flex;
+}
+
+.yape-plin-qr-tag {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #6b21a8;
+}
+
+.yape-plin-qr-right {
+    flex: 1;
+    min-width: 0;
+}
+
+.yape-plin-badges {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 5px;
+}
+
+.yp-pill {
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+}
+
+.yp-pill--yape {
+    background: var(--color-digital);
+    color: var(--color-white);
+}
+
+.yp-pill--plin {
+    background: #0284c7;
+    color: var(--color-white);
+}
+
+.yape-plin-owner {
+    margin: 0 0 6px;
+    font-size: 0.75rem;
+    color: var(--color-ink-brown);
+}
+
+.yape-plin-phone-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.yape-plin-phone-row strong {
+    font-size: 1rem;
+    color: #581c87;
+    letter-spacing: 0.5px;
+}
+
+.yape-plin-copy-btn {
+    padding: 3px 9px;
+    border-radius: var(--radius-sm);
+    border: 1px solid #c084fc;
+    background: var(--color-white);
+    color: #6b21a8;
+    font-family: var(--font-sans);
+    font-size: 0.71rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.yape-plin-copy-btn:hover {
+    background: var(--color-digital);
+    color: var(--color-white);
+}
+
+.yape-plin-op-field label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #581c87;
+    margin-bottom: 4px;
+}
+
+.yape-plin-op-field input {
+    width: 100%;
+    padding: 6px 10px;
+    border-radius: 7px;
+    border: 1.5px solid #c084fc;
+    background: var(--color-white);
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    box-sizing: border-box;
+}
+
+
+/* ==========================================================================
+   PUNTO 5: CINTA DORADA «★ RECOMENDACIÓN DEL CHEF» EN LAS TARJETAS DE LA CARTA
+   ========================================================================== */
+.dish-card {
+    position: relative;
+}
+
+.chef-featured-ribbon {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 5;
+    background: linear-gradient(135deg, var(--color-ink) 0%, var(--color-brand-primary) 100%);
+    color: #f3cf98;
+    border: 1.5px solid var(--color-gold);
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    padding: 4px 11px;
+    border-radius: var(--radius-pill);
+    box-shadow: 0 6px 16px rgba(35, 18, 20, 0.35);
+    pointer-events: none;
+}
+
+@media (max-width: 480px) {
+    .yape-plin-qr-box {
+        flex-direction: column;
+        text-align: center;
+    }
+    .yape-plin-badges,
+    .yape-plin-phone-row {
+        justify-content: center;
+    }
+}

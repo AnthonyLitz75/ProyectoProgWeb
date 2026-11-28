@@ -1,0 +1,109 @@
+
+
+/* Borde rojo al tener error */
+.contact-form input.field--error,
+.contact-form textarea.field--error {
+    border-color: #e53935;
+    box-shadow: 0 0 0 2px rgba(229, 57, 53, 0.18);
+}
+
+/* Texto de error bajo el campo */
+.field-error {
+    display: block;
+    font-size: 0.8rem;
+    color: #e53935;
+    margin-top: 4px;
+    min-height: 1.1em;
+    font-family: var(--font-sans);
+}
+
+/* Mensaje de estado del formulario */
+.form-status {
+    margin-top: 14px;
+    font-size: 0.9rem;
+    font-family: var(--font-sans);
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    background: #f0f0f0;
+}
+
+.form-status--success {
+    background: #e8f5e9;
+    color: #2e7d32;
+    border-left: 4px solid var(--color-green-bright);
+}
+
+
+/* --------------------------------------------------------------------------
+   4. BOTÓN "VOLVER ARRIBA" (Back to top)
+   -------------------------------------------------------------------------- */
+.back-to-top-btn {
+    position: fixed;
+    bottom: 100px;          /* encima del FAB del carrito */
+    right: 28px;
+    z-index: 999;
+    width:  44px;
+    height: 44px;
+    background: var(--color-ink);
+    color: var(--color-white);
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 50%;
+    font-size: 1.3rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease, background 0.2s;
+}
+
+.back-to-top-btn--visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+}
+
+.back-to-top-btn:hover {
+    background: var(--color-wine-mid);
+    border-color: var(--color-gold);
+}
+
+@media (max-width: 600px) {
+    .back-to-top-btn {
+        bottom: 85px;
+        right: 16px;
+        width:  38px;
+        height: 38px;
+        font-size: 1.1rem;
+    }
+}
+
+
+/* --------------------------------------------------------------------------
+   5. VENTANA EMERGENTE DE PROMOCIONES ESPECIALES (index.html)
+   -------------------------------------------------------------------------- */
+.promo-fab {
+    position: fixed;
+    bottom: 28px;
+    left: 28px;
+    z-index: 998;
+    background: var(--color-brand-primary);
+    color: var(--color-white);
+    border: 2px solid var(--color-gold);
+    border-radius: 50px;
+    padding: 11px 18px;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    transition: transform 0.25s ease, background 0.25s ease;
+}

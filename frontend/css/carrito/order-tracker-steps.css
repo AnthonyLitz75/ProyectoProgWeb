@@ -1,0 +1,122 @@
+
+.tracker-step-info p {
+    margin: 0;
+    font-size: 0.75rem;
+    color: #6b5d5e;
+    line-height: 1.35;
+}
+
+.tracker-step-status {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: var(--radius-xl);
+    background: #f1eae2;
+    color: #7a6a5e;
+    white-space: nowrap;
+}
+
+.tracker-step.is-completed .tracker-step-status {
+    background: #d3f0de;
+    color: #1a6638;
+}
+
+.tracker-step.is-active .tracker-step-status {
+    background: var(--color-brand-primary);
+    color: var(--color-white);
+}
+
+.tracker-items-box {
+    background: var(--color-cream-tint);
+    border: 1px solid #eadfd4;
+    border-radius: var(--radius-lg);
+    padding: 10px 14px;
+    margin-bottom: 16px;
+}
+
+.tracker-items-title {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--color-ink);
+    margin-bottom: 6px;
+}
+
+.tracker-items-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 100px;
+    overflow-y: auto;
+    font-size: 0.78rem;
+}
+
+.tracker-items-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px dashed #e6dbd0;
+    color: #4f3e40;
+}
+
+.tracker-items-list li:last-child {
+    border-bottom: none;
+}
+
+
+.tracker-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.tracker-advance-btn {
+    flex: 1.2;
+    padding: 11px 14px;
+    background: var(--color-ink);
+    color: var(--color-gold);
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.tracker-advance-btn:hover:not(:disabled) {
+    background: var(--color-brand-primary);
+    color: var(--color-white);
+}
+
+.tracker-advance-btn:disabled {
+    background: #d5cbc2;
+    color: #7a6f68;
+    cursor: default;
+}
+
+.tracker-finish-btn {
+    flex: 1;
+    padding: 11px 14px;
+    background: #1f5c3a;
+    color: var(--color-white);
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.tracker-finish-btn:hover {
+    background: #16442b;
+}
+
+/* --------------------------------------------------------------------------
+   PUNTO 1: CAJA DE CUPÓN DE DESCUENTO EN EL CARRITO
+   -------------------------------------------------------------------------- */
+.cart-coupon-box {
+    margin-bottom: 12px;
+}

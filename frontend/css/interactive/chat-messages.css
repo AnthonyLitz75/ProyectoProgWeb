@@ -1,0 +1,157 @@
+
+.inti-chat-chip:hover {
+    background: var(--color-brand-primary);
+    border-color: var(--color-brand-primary);
+    color: var(--color-white);
+}
+
+
+.inti-chat-messages {
+    height: 290px;
+    overflow-y: auto;
+    padding: 14px;
+    background: #fdfbf8;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.inti-chat-bubble {
+    max-width: 85%;
+    padding: 10px 13px;
+    border-radius: 13px;
+    font-size: 0.81rem;
+    line-height: 1.48;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.inti-chat-bubble p {
+    margin: 4px 0 0;
+}
+
+.inti-chat-bubble-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.68rem;
+    opacity: 0.82;
+}
+
+.inti-chat-bubble--bot {
+    align-self: flex-start;
+    background: #f4ece3;
+    color: var(--color-ink);
+    border-bottom-left-radius: 3px;
+    border: 1px solid #e6d7c7;
+}
+
+.inti-chat-bubble--admin {
+    align-self: flex-start;
+    background: #eef9f2;
+    color: #164e33;
+    border-bottom-left-radius: 3px;
+    border: 1.5px solid #86efac;
+}
+
+.inti-chat-bubble--client {
+    align-self: flex-end;
+    background: var(--color-brand-primary);
+    color: var(--color-white);
+    border-bottom-right-radius: 3px;
+}
+
+.inti-chat-form {
+    display: flex;
+    gap: 8px;
+    padding: 12px 14px;
+    background: var(--color-white);
+    border-top: 1px solid #eadbc8;
+}
+
+.inti-chat-form input {
+    flex: 1;
+    padding: 9px 13px;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid #d9c8b8;
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    outline: none;
+}
+
+.inti-chat-form input:focus {
+    border-color: var(--color-brand-primary);
+}
+
+.inti-chat-send {
+    padding: 9px 16px;
+    border-radius: var(--radius-pill);
+    border: none;
+    background: var(--color-brand-primary);
+    color: var(--color-white);
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.18s ease;
+}
+
+.inti-chat-send:hover {
+    background: var(--color-brand-dark);
+}
+
+html[data-theme="dark"] .inti-chat-window {
+    background: #1c1616;
+    border-color: var(--color-dark-surface-alt);
+}
+
+html[data-theme="dark"] .inti-chat-quick-bar {
+    background: #151010;
+    border-color: #2f2424;
+}
+
+html[data-theme="dark"] .inti-chat-chip {
+    background: #241c1c;
+    border-color: #3d2f2f;
+    color: var(--color-gold);
+}
+
+html[data-theme="dark"] .inti-chat-messages {
+    background: #141010;
+}
+
+html[data-theme="dark"] .inti-chat-bubble--bot {
+    background: #241c1c;
+    border-color: #3a2d2d;
+    color: var(--color-border-cream);
+}
+
+html[data-theme="dark"] .inti-chat-bubble--admin {
+    background: #132a1f;
+    border-color: #266141;
+    color: #d1fae5;
+}
+
+html[data-theme="dark"] .inti-chat-form {
+    background: #1c1616;
+    border-color: #2f2424;
+}
+
+html[data-theme="dark"] .inti-chat-form input {
+    background: #120e0e;
+    border-color: var(--color-dark-surface-alt);
+    color: var(--color-border-cream);
+}
+
+/* ==========================================================================
+   15. SELECTOR VISUAL EN VIVO DE LAS 12 MESAS EN RESERVA.HTML
+   ========================================================================== */
+.client-tables-picker-box {
+    margin: 18px 0 22px;
+    padding: 18px 20px;
+    border-radius: var(--radius-2xl);
+    border: 1.5px solid #e4d5c3;
+    border-top: 4px solid var(--color-brand-primary);
+    background: #fdf9f5;
+    font-family: var(--font-sans);
+}

@@ -1,0 +1,186 @@
+
+.admin-topbar h1,
+.admin-section-header h2,
+.admin-platos-heading,
+.admin-login-brand h2,
+.admin-sidebar-brand strong {
+    font-family: var(--font-admin-serif);
+    letter-spacing: -0.015em;
+}
+
+.admin-order-code,
+.kpi-value,
+.admin-order-total,
+.stock-step-val,
+.admin-nav-badge,
+.registered-dish-price {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+}
+
+.admin-order-time,
+.admin-table td {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Iconografía SVG vectorial (Impeccable) */
+.admin-svg-icon {
+    display: inline-block;
+    vertical-align: -0.18em;
+    flex-shrink: 0;
+}
+
+.admin-section-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-section-icon {
+    color: var(--color-brand-primary);
+}
+
+html[data-theme="dark"] .admin-section-icon {
+    color: var(--color-gold);
+}
+
+.admin-ActionLink,
+.admin-logout-btn,
+.admin-order-client,
+.admin-order-time,
+.admin-payment-tag,
+.admin-paid-toggle-btn,
+.admin-stage-btn,
+.res-act-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.admin-logout-btn {
+    justify-content: center;
+}
+
+.kpi-icon--gold  { background: #fdf3e3; color: #b47818; }
+.kpi-icon--wine  { background: #fcebed; color: var(--color-brand-primary); }
+.kpi-icon--green { background: #e6f6ec; color: var(--color-success); }
+.kpi-icon--blue  { background: #e8f1fa; color: var(--color-info); }
+
+html[data-theme="dark"] .kpi-icon--gold  { color: var(--color-gold); }
+html[data-theme="dark"] .kpi-icon--wine  { color: #f28b9c; }
+html[data-theme="dark"] .kpi-icon--green { color: #6ee7a0; }
+html[data-theme="dark"] .kpi-icon--blue  { color: #7cb8ff; }
+
+.admin-body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-image: radial-gradient(circle at 85% 0%, rgba(229, 179, 130, 0.14) 0%, transparent 52%);
+}
+
+.admin-sidebar {
+    background: linear-gradient(180deg, #2d171a 0%, #1c0d10 100%);
+    border-right: 1px solid rgba(229, 179, 130, 0.16);
+    box-shadow: 6px 0 28px rgba(28, 13, 16, 0.16);
+}
+
+.admin-nav-btn {
+    position: relative;
+    transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.admin-nav-btn:hover {
+    transform: translateX(3px);
+}
+
+.admin-nav-btn.active {
+    background: linear-gradient(135deg, #8f1a2d 0%, #6d1221 100%);
+    box-shadow: 0 6px 18px rgba(133, 24, 42, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.admin-kpi-card,
+.admin-order-card,
+.admin-table-wrap,
+.admin-form-card,
+.admin-registered-dishes-card {
+    box-shadow:
+        0 1px 2px rgba(43, 22, 25, 0.04),
+        0 10px 28px -6px rgba(43, 22, 25, 0.07);
+    transition:
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.22s ease;
+}
+
+.admin-kpi-card:hover {
+    transform: translateY(-3px);
+    border-color: #decab8;
+    box-shadow:
+        0 4px 10px rgba(43, 22, 25, 0.05),
+        0 16px 34px -6px rgba(43, 22, 25, 0.11);
+}
+
+.admin-order-card:hover,
+.registered-dish-item:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 4px 10px rgba(43, 22, 25, 0.05),
+        0 14px 30px -6px rgba(43, 22, 25, 0.1);
+}
+
+.admin-panel-section.is-visible {
+    animation: adminSectionReveal 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes adminSectionReveal {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.admin-live-dot {
+    box-shadow: 0 0 0 0 rgba(28, 163, 80, 0.65);
+    animation: adminLivePulse 2s infinite;
+}
+
+@keyframes adminLivePulse {
+    0%   { box-shadow: 0 0 0 0 rgba(28, 163, 80, 0.65); }
+    70%  { box-shadow: 0 0 0 7px rgba(28, 163, 80, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(28, 163, 80, 0); }
+}
+
+
+.admin-table tbody tr {
+    transition: background-color 0.18s ease;
+}
+
+.admin-table tbody tr:hover {
+    background-color: rgba(229, 179, 130, 0.09);
+}
+
+html[data-theme="dark"] .admin-table tbody tr:hover {
+    background-color: rgba(229, 179, 130, 0.06);
+}
+
+.admin-stage-btn:active,
+.admin-btn-save-dish:active,
+.admin-btn-outline:active,
+.admin-toggle-stock-btn:active,
+.res-act-btn:active {
+    transform: scale(0.97);
+}
+
+/* ==========================================================================
+   SECCIÓN 5: REPORTES, HISTORIAL Y ESTADÍSTICAS DE DEMANDA
+   ========================================================================== */
+.admin-report-highlights {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 22px;
+}

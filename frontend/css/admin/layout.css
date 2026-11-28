@@ -1,0 +1,229 @@
+
+.admin-sidebar {
+    background: var(--color-ink-deep);
+    color: var(--color-white);
+    display: flex;
+    flex-direction: column;
+    padding: 24px 18px;
+    min-height: 100%;
+    box-sizing: border-box;
+}
+
+.admin-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.admin-sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(229, 179, 130, 0.2);
+    margin-bottom: 20px;
+}
+
+.admin-sidebar-brand img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.admin-sidebar-brand strong {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    letter-spacing: 1px;
+    color: var(--color-gold);
+}
+
+.admin-sidebar-brand span {
+    font-size: 0.72rem;
+    color: var(--color-sand);
+}
+
+.admin-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+
+.admin-nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: var(--radius-lg);
+    border: none;
+    background: transparent;
+    color: #dfd0c4;
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.admin-nav-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--color-white);
+}
+
+.admin-nav-btn.active {
+    background: var(--color-brand-primary);
+    color: var(--color-white);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.admin-nav-badge {
+    margin-left: auto;
+    background: rgba(229, 179, 130, 0.22);
+    color: var(--color-gold);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+}
+
+.admin-nav-btn.active .admin-nav-badge {
+    background: var(--color-white);
+    color: var(--color-brand-primary);
+}
+
+.admin-sidebar-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid rgba(229, 179, 130, 0.2);
+    position: sticky;
+    bottom: 24px;
+    background: inherit;
+}
+
+.admin-ActionLink {
+    display: block;
+    padding: 9px 12px;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--color-gold);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.admin-ActionLink:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.admin-logout-btn {
+    padding: 9px 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: transparent;
+    color: var(--color-sand);
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.admin-logout-btn:hover {
+    background: var(--color-danger);
+    border-color: var(--color-danger);
+    color: var(--color-white);
+}
+
+/* --------------------------------------------------------------------------
+   ÁREA PRINCIPAL (TOPBAR + KPI CARDS + SECCIONES)
+   -------------------------------------------------------------------------- */
+.admin-main {
+    padding: 28px 34px 50px;
+    max-width: 1220px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.admin-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.admin-topbar h1 {
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    color: var(--color-ink);
+    margin: 0 0 4px;
+}
+
+.admin-topbar-sub {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #776668;
+}
+
+.admin-topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-live-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #e3f5eb;
+    color: var(--color-success);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 6px 13px;
+    border-radius: 20px;
+}
+
+.admin-live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #1ca350;
+}
+
+.admin-dark-btn {
+    border: 1.5px solid #d9cbbd;
+    background: var(--color-white);
+    color: var(--color-ink);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 1.15rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    transition: all 0.2s ease;
+}
+
+.admin-dark-btn:hover {
+    border-color: var(--color-brand-primary);
+    transform: scale(1.06);
+}
+
+/* KPI Grid */
+.admin-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+}

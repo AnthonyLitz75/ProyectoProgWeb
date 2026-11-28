@@ -1,0 +1,142 @@
+
+.dish-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 12px;
+}
+
+.dish-modal-header h3 {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    color: var(--color-ink);
+    margin: 0;
+    line-height: 1.25;
+}
+
+.dish-modal-price {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-brand-primary);
+    white-space: nowrap;
+}
+
+.dish-modal-desc {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: #555;
+    margin: 0 0 18px;
+}
+
+.dish-modal-pairing {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #fdf8f3;
+    border-left: 3px solid var(--color-gold);
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    margin-bottom: 22px;
+    font-size: 0.84rem;
+}
+
+.pairing-icon {
+    font-size: 1.3rem;
+    line-height: 1;
+}
+
+.dish-modal-pairing strong {
+    display: block;
+    color: var(--color-ink);
+    margin-bottom: 3px;
+}
+
+.dish-modal-pairing p {
+    margin: 0;
+    color: #666;
+    line-height: 1.45;
+}
+
+.dish-modal-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+
+.dish-modal-qty {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1.5px solid #ddd;
+    border-radius: var(--radius-md);
+    padding: 6px 12px;
+}
+
+.dish-modal-qty button {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    cursor: pointer;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    transition: background 0.15s;
+}
+
+.dish-modal-qty button:hover {
+    background: #f0e8df;
+}
+
+.dish-modal-qty span {
+    font-weight: 700;
+    min-width: 20px;
+    text-align: center;
+    color: var(--color-ink);
+}
+
+.dish-modal-add-btn {
+    flex: 1;
+    padding: 13px 18px;
+    background: var(--color-ink);
+    color: var(--color-white);
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.dish-modal-add-btn:hover {
+    background: var(--color-brand-primary);
+    transform: translateY(-1px);
+}
+
+.dish-modal-add-btn:disabled {
+    background: #9e9495;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   ETIQUETAS DE DISPONIBILIDAD (STOCK: DISPONIBLE / AGOTADO)
+   -------------------------------------------------------------------------- */
+.stock-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    padding: 5px 11px;
+    border-radius: 20px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+    z-index: 4;
+    pointer-events: none;
+}

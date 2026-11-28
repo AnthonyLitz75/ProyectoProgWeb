@@ -1,0 +1,5 @@
+/* Modularización por responsabilidad de menu.css */
+@import url("./shared/variables.css");
+@import url("./menu/hero-filters.css");
+@import url("./menu/carousel.css");
+@import url("./menu/dish-card.css");

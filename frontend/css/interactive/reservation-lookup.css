@@ -1,0 +1,292 @@
+
+.res-lookup-open-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 18px;
+    border-radius: var(--radius-xl);
+    border: 1.5px solid #e2d1be;
+    border-left: 5px solid var(--color-brand-primary);
+    background: linear-gradient(135deg, var(--color-cream-warm) 0%, #f7efe6 100%);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(59, 34, 37, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.res-lookup-open-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-brand-primary);
+    box-shadow: 0 12px 28px rgba(133, 24, 42, 0.16);
+}
+
+.res-lookup-open-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--color-brand-primary);
+    color: var(--color-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+.res-lookup-open-btn strong {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    color: var(--color-ink);
+    margin-bottom: 2px;
+}
+
+.res-lookup-open-btn small {
+    display: block;
+    font-size: 0.77rem;
+    color: var(--color-ink-soft);
+}
+
+/* Botón flotante rápido en esquina inferior izquierda */
+.res-lookup-fab {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    z-index: 2150;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border-radius: var(--radius-pill);
+    border: 2px solid var(--color-gold);
+    background: var(--color-ink);
+    color: var(--color-white);
+    font-family: var(--font-sans);
+    font-size: 0.83rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(35, 18, 20, 0.35);
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.res-lookup-fab:hover {
+    transform: translateY(-3px);
+    background: var(--color-brand-primary);
+}
+
+/* Backdrop de la Ventana Flotante (Modal) */
+.res-lookup-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 2600;
+    background: rgba(24, 11, 13, 0.68);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: resModalFadeIn 0.22s ease;
+}
+
+.res-lookup-modal-backdrop[hidden] {
+    display: none !important;
+}
+
+@keyframes resModalFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.res-lookup-card {
+    position: relative;
+    max-width: 500px;
+    width: 100%;
+    background: var(--color-cream-warm);
+    border: 1.5px solid #eadbc8;
+    border-left: 5px solid var(--color-ink);
+    border-radius: var(--radius-card);
+    padding: 26px 26px 24px;
+    text-align: left;
+    font-family: var(--font-sans);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+    animation: resModalSlideUp 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes resModalSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.res-lookup-modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid #dfd0c0;
+    background: var(--color-white);
+    color: var(--color-ink);
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s ease;
+}
+
+.res-lookup-modal-close:hover {
+    background: var(--color-brand-primary);
+    border-color: var(--color-brand-primary);
+    color: var(--color-white);
+}
+
+.res-lookup-modal-tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--color-brand-primary);
+    background: #f6e8ea;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    margin-bottom: 8px;
+}
+
+.res-lookup-card h4 {
+    font-family: var(--font-serif);
+    font-size: 1.32rem;
+    color: var(--color-ink);
+    margin: 0 0 8px;
+    padding-right: 32px;
+}
+
+.res-lookup-card p {
+    font-size: 0.85rem;
+    color: var(--color-ink-muted);
+    line-height: 1.5;
+    margin: 0 0 16px;
+}
+
+.res-lookup-card code {
+    background: #efe5da;
+    padding: 2px 6px;
+    border-radius: var(--radius-xs);
+    color: var(--color-brand-primary);
+    font-weight: 700;
+}
+
+.res-lookup-row {
+    display: flex;
+    gap: 8px;
+}
+
+.res-lookup-row input {
+    flex: 1;
+    padding: 9px 12px;
+    border: 1.5px solid #d8c8b8;
+    border-radius: var(--radius-md);
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: var(--color-white);
+}
+
+.res-lookup-result {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 9px;
+    font-size: 0.82rem;
+    line-height: 1.5;
+}
+
+.res-lookup-result.is-found {
+    background: #eef9f2;
+    border: 1px solid #b7e4c7;
+    color: #1b4332;
+}
+
+.res-lookup-result.is-not-found {
+    background: #fff2f2;
+    border: 1px solid #f5c2c7;
+    color: #842029;
+}
+
+
+.res-lookup-found-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.res-lookup-status-tag {
+    display: inline-block;
+    background: var(--reserve-color);
+    color: var(--color-white);
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+}
+
+html[data-theme="dark"] .res-lookup-card {
+    background: var(--color-dark-bg);
+    border-color: var(--color-dark-surface-alt);
+}
+
+html[data-theme="dark"] .res-lookup-open-btn {
+    background: var(--color-dark-bg);
+    border-color: var(--color-dark-surface-alt);
+    border-left-color: var(--color-gold);
+}
+
+html[data-theme="dark"] .res-lookup-open-btn strong {
+    color: var(--color-border-cream);
+}
+
+html[data-theme="dark"] .res-lookup-open-btn small {
+    color: var(--color-dark-muted);
+}
+
+html[data-theme="dark"] .res-lookup-modal-close {
+    background: #2a2020;
+    border-color: #443535;
+    color: var(--color-border-cream);
+}
+
+html[data-theme="dark"] .res-lookup-card h4 {
+    color: var(--color-border-cream);
+}
+
+html[data-theme="dark"] .res-lookup-card p {
+    color: var(--color-dark-muted);
+}
+
+html[data-theme="dark"] .res-lookup-row input {
+    background: #141010;
+    border-color: var(--color-dark-surface-alt);
+    color: var(--color-border-cream);
+}
+
+/* ==========================================================================
+   14. CHAT BOX INTERACTIVO (ASISTENTE VIRTUAL + CHAT EN VIVO CON ADMIN)
+   ========================================================================== */
+.inti-chat-widget {
+    position: fixed;
+    bottom: 24px;
+    z-index: 2200;
+    font-family: var(--font-sans);
+}

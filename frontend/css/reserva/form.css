@@ -1,0 +1,199 @@
+/* ==========================================================================
+   EL INTIPALKA - ESTILOS DE LA PÁGINA DE RESERVAS (reserva.css)
+   Descripción: Estilos específicos para reserva.html (Hero de Reservas,
+   Formulario interactivo, Inputs estilizados, Barra Lateral con datos y horarios).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. ENCABEZADO / HERO DE RESERVAS
+   -------------------------------------------------------------------------- */
+.reservation-hero {
+    text-align: center;
+    padding: 55px 20px 40px 20px;
+    background: linear-gradient(rgba(59, 34, 37, 0.85), rgba(59, 34, 37, 0.9)), 
+                url('../../assets/images/bodegass.jpg') center/cover no-repeat;
+    color: var(--color-white);
+}
+
+.reservation-hero .section-title {
+    color: var(--color-white);
+    font-size: 2.5em;
+}
+
+.reservation-hero .section-subtitle {
+    color: var(--color-gold);
+}
+
+.reservation-hero-desc {
+    max-width: 650px;
+    margin: 12px auto 0 auto;
+    color: #f0e6dc;
+    font-size: 1.05em;
+    line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   2. CONTENEDOR Y DISPOSICIÓN PRINCIPAL
+   -------------------------------------------------------------------------- */
+.reservation-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 50px 20px 80px 20px;
+}
+
+.reservation-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 35px;
+    align-items: flex-start;
+}
+
+/* --------------------------------------------------------------------------
+   3. TARJETA DEL FORMULARIO DE RESERVA
+   -------------------------------------------------------------------------- */
+.reservation-card.form-box {
+    flex: 1.4;
+    min-width: 320px;
+    background: var(--color-white);
+    padding: 35px 30px;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    border: 1px solid #eaeaea;
+}
+
+.card-header h2 {
+    font-family: var(--font-serif);
+    font-size: 1.8em;
+    color: var(--color-ink);
+    margin: 0 0 8px 0;
+}
+
+.card-header p {
+    color: #777777;
+    margin: 0 0 25px 0;
+    font-size: 0.95em;
+}
+
+/* Filas divididas en columnas */
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-row .form-group {
+    flex: 1;
+    min-width: 0;
+}
+
+.reservation-form .form-group {
+    margin-bottom: 20px;
+}
+
+.reservation-form label {
+    display: block;
+    font-size: 0.9em;
+    font-weight: 600;
+    color: var(--color-ink);
+    margin-bottom: 8px;
+    font-family: var(--font-sans);
+}
+
+/* Campos de entrada, selección y texto */
+.reservation-form input,
+.reservation-form select,
+.reservation-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 0.95em;
+    font-family: inherit;
+    border: 1.5px solid #dcdcdc;
+    border-radius: var(--radius-sm);
+    box-sizing: border-box;
+    background-color: #fafafa;
+    color: #333333;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, transform 0.2s ease;
+}
+
+.reservation-form input:focus,
+.reservation-form select:focus,
+.reservation-form textarea:focus {
+    outline: none;
+    border-color: var(--color-brand-primary);
+    background-color: var(--color-white);
+    box-shadow: 0 0 0 4px rgba(229, 179, 130, 0.35);
+    transform: translateY(-1px);
+}
+
+.reservation-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Botón principal de confirmar reserva */
+.btn-reserve-submit {
+    width: 100%;
+    background-color: var(--reserve-color);
+    color: var(--color-white);
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1em;
+    letter-spacing: 2px;
+    padding: 16px;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.btn-reserve-submit:hover {
+    background-color: var(--reserve-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(30, 126, 78, 0.35);
+}
+
+/* Mensaje de confirmación alternativa tras envío */
+.reservation-success-msg {
+    text-align: center;
+    padding: 40px 20px;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+.success-icon {
+    width: 65px;
+    height: 65px;
+    line-height: 65px;
+    border-radius: 50%;
+    background-color: var(--reserve-color);
+    color: var(--color-white);
+    font-size: 2em;
+    font-weight: bold;
+    margin: 0 auto 18px auto;
+    box-shadow: 0 6px 18px rgba(30, 126, 78, 0.3);
+}
+
+.reservation-success-msg h3 {
+    font-family: var(--font-serif);
+    font-size: 1.8em;
+    color: var(--color-ink);
+    margin-bottom: 12px;
+}
+
+.reservation-success-msg p {
+    color: #555555;
+    font-size: 1.05em;
+    line-height: 1.6;
+    max-width: 500px;
+    margin: 0 auto 20px auto;
+}
+
+/* --------------------------------------------------------------------------
+   4. BARRA LATERAL (INFORMACIÓN DE LA EXPERIENCIA)
+   -------------------------------------------------------------------------- */
+.reservation-sidebar {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}

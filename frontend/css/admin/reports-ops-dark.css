@@ -1,0 +1,245 @@
+
+.area-chart-svg {
+    width: 100%;
+    max-height: 132px;
+    height: 132px;
+    display: block;
+    overflow: visible;
+}
+
+.area-grid-line {
+    stroke: rgba(133, 24, 42, 0.1);
+    stroke-dasharray: 3 3;
+    stroke-width: 1;
+}
+
+.area-trend-path {
+    fill: none;
+    stroke: var(--color-brand-primary);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.area-point-dot {
+    fill: var(--color-white);
+    stroke: var(--color-brand-primary);
+    stroke-width: 2.6;
+    cursor: pointer;
+    transition: r 0.2s ease, fill 0.2s ease;
+}
+
+.area-point-dot:hover {
+    r: 6.5;
+    fill: var(--color-gold);
+}
+
+.area-axis-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    fill: var(--color-taupe);
+}
+
+.area-val-label {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    fill: var(--color-ink);
+}
+
+.area-chart-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--color-border-linen);
+    font-size: 0.76rem;
+    color: var(--color-ink-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+/* 4. Estado Operativo Radial Compacto (Mesas y Salud de Stock + Gauge Meta Diaria) */
+.ops-gauges-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.ops-gauge-box {
+    background: var(--color-cream-tint);
+    border: 1px solid #efe5da;
+    border-radius: var(--radius-lg);
+    padding: 10px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.ops-semi-svg {
+    width: 112px;
+    height: 64px;
+    overflow: visible;
+}
+
+.ops-gauge-title {
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-ink-soft);
+    margin-bottom: 6px;
+}
+
+.ops-gauge-big {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    margin-top: -6px;
+}
+
+.ops-mini-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.ops-mini-pill {
+    font-size: 0.69rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: var(--radius-pill);
+    font-variant-numeric: tabular-nums;
+}
+
+.ops-mini-pill--ok   { background: #def4e6; color: #166534; }
+.ops-mini-pill--warn { background: #fef3c7; color: #b45309; }
+.ops-mini-pill--crit { background: #fde8eb; color: #9b1c31; }
+
+
+.goal-gauge-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 6px 0 8px;
+}
+
+.goal-semi-wrap {
+    width: 128px;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.pay-donut-inline {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Dark mode para todos los gráficos */
+html[data-theme="dark"] .admin-chart-card {
+    background-color: var(--color-dark-bg);
+    border-color: var(--color-dark-surface-2);
+}
+
+html[data-theme="dark"] .vbar-chart-stage {
+    border-bottom-color: var(--color-dark-border);
+    background:
+        repeating-linear-gradient(
+            to top,
+            rgba(229, 179, 130, 0.07) 0px,
+            rgba(229, 179, 130, 0.07) 1px,
+            transparent 1px,
+            transparent 44px
+        );
+}
+
+html[data-theme="dark"] .vbar-val-tag,
+html[data-theme="dark"] .vbar-label-name,
+html[data-theme="dark"] .donut-center-val,
+html[data-theme="dark"] .donut-legend-title,
+html[data-theme="dark"] .ops-gauge-big {
+    color: var(--color-border-cream);
+}
+
+html[data-theme="dark"] .vbar-col-item:hover .vbar-val-tag,
+html[data-theme="dark"] .donut-legend-pct {
+    color: var(--color-gold);
+}
+
+html[data-theme="dark"] .chart-subtitle-note,
+html[data-theme="dark"] .vbar-label-qty,
+html[data-theme="dark"] .donut-center-kicker,
+html[data-theme="dark"] .donut-legend-sub,
+html[data-theme="dark"] .donut-legend-amt,
+html[data-theme="dark"] .area-chart-footer,
+html[data-theme="dark"] .ops-gauge-title {
+    color: var(--color-dark-muted);
+}
+
+html[data-theme="dark"] .donut-legend-item,
+html[data-theme="dark"] .ops-gauge-box {
+    background: var(--color-dark-card);
+    border-color: var(--color-dark-surface-alt);
+}
+
+html[data-theme="dark"] .area-grid-line {
+    stroke: rgba(229, 179, 130, 0.12);
+}
+
+html[data-theme="dark"] .area-trend-path {
+    stroke: var(--color-gold);
+}
+
+html[data-theme="dark"] .area-point-dot {
+    fill: var(--color-dark-bg);
+    stroke: var(--color-gold);
+}
+
+html[data-theme="dark"] .area-val-label {
+    fill: var(--color-border-cream);
+}
+
+html[data-theme="dark"] .area-axis-label {
+    fill: var(--color-dark-muted);
+}
+
+html[data-theme="dark"] .area-chart-footer {
+    border-top-color: var(--color-dark-surface-alt);
+}
+
+@media (max-width: 980px) {
+    .admin-charts-suite {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 620px) {
+    .donut-chart-layout,
+    .pay-donut-inline,
+    .ops-gauges-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .goal-gauge-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .goal-semi-wrap {
+        margin: 0 auto;
+    }
+
+    .vbar-columns-row,
+    .vbar-labels-row {
+        gap: 5px;
+    }
+}

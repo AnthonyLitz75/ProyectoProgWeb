@@ -1,0 +1,4 @@
+/* Modularización por responsabilidad de reserva.css */
+@import url("./shared/variables.css");
+@import url("./reserva/form.css");
+@import url("./reserva/sidebar-responsive.css");

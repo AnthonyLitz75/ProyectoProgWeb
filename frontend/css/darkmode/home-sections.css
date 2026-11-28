@@ -1,0 +1,183 @@
+
+/* --- Títulos y textos generales --- */
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4 {
+    color: var(--dm-text-heading);
+}
+
+html[data-theme="dark"] p {
+    color: var(--dm-text-muted);
+}
+
+html[data-theme="dark"] .section-title {
+    color: var(--dm-text-heading);
+}
+
+
+/* --- NAVBAR (ya es oscura, solo ajustes menores) --- */
+html[data-theme="dark"] .navbar {
+    background-color: #0d0808;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+html[data-theme="dark"] .navbar--scrolled {
+    background-color: #0a0505;
+}
+
+
+/* --- SECCIÓN HISTORIA --- */
+html[data-theme="dark"] .history-section {
+    background-color: var(--dm-history-bg);
+}
+
+html[data-theme="dark"] .history-text p {
+    color: var(--dm-text-muted);
+}
+
+html[data-theme="dark"] .history-image {
+    border-color: var(--dm-border);
+    filter: brightness(0.85);
+}
+
+html[data-theme="dark"] .image-backdrop {
+    background: rgba(229, 179, 130, 0.08);
+}
+
+
+/* --- SECCIÓN GASTRONOMÍA --- */
+html[data-theme="dark"] .gastronomy-section {
+    background-color: var(--dm-gastronomy-bg);
+    border-color: var(--dm-border-light);
+}
+
+html[data-theme="dark"] .gastronomy-header .section-title {
+    color: var(--dm-text-heading);
+}
+
+html[data-theme="dark"] .gastronomy-text h3 {
+    color: var(--dm-text-heading);
+}
+
+html[data-theme="dark"] .gastronomy-text p {
+    color: var(--dm-text-muted);
+}
+
+html[data-theme="dark"] .gastronomy-image-container {
+    background-color: #1a1515;
+    box-shadow: 0 14px 35px rgba(0,0,0,0.4);
+}
+
+
+/* --- SECCIÓN TOUR & VINOS --- */
+html[data-theme="dark"] .wine-tour-section {
+    background-color: var(--dm-bg-alt);
+}
+
+html[data-theme="dark"] .wine-tour-title {
+    color: var(--dm-text-heading);
+}
+
+html[data-theme="dark"] .wine-tour-desc {
+    color: var(--dm-text-muted);
+}
+
+html[data-theme="dark"] .highlight-item p {
+    color: var(--dm-text-muted);
+}
+
+html[data-theme="dark"] .highlight-item strong {
+    color: var(--dm-text);
+}
+
+html[data-theme="dark"] .highlight-icon-box {
+    background: rgba(229, 179, 130, 0.08);
+    border-color: rgba(229, 179, 130, 0.2);
+}
+
+html[data-theme="dark"] .wine-tour-image-box img {
+    filter: brightness(0.75);
+}
+
+
+/* --- SECCIÓN TESTIMONIOS --- */
+html[data-theme="dark"] .testimonials-section {
+    background-color: var(--dm-bg);
+}
+
+html[data-theme="dark"] .testimonial-card {
+    background-color: var(--dm-bg-card);
+    border-color: var(--dm-border);
+    box-shadow: 0 4px 20px var(--dm-shadow);
+}
+
+html[data-theme="dark"] .testimonial-text {
+    color: var(--dm-text-muted);
+}
+
+html[data-theme="dark"] .author-info h4 {
+    color: var(--dm-text);
+}
+
+html[data-theme="dark"] .author-info span {
+    color: var(--dm-text-muted);
+}
+
+html[data-theme="dark"] .card-quote-mark {
+    color: rgba(229, 179, 130, 0.25);
+}
+
+
+
+/* --- SECCIÓN CONTACTO --- */
+html[data-theme="dark"] .contact-section {
+    background-color: var(--dm-bg);
+}
+
+html[data-theme="dark"] .contact-header .section-title {
+    color: var(--dm-text-heading);
+}
+
+html[data-theme="dark"] .contact-header > p {
+    color: var(--dm-text-muted);
+}
+
+html[data-theme="dark"] .contact-content {
+    border-color: var(--dm-border);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.3);
+}
+
+html[data-theme="dark"] .contact-form-container {
+    background-color: var(--dm-bg-card);
+}
+
+html[data-theme="dark"] .contact-form-container h3 {
+    color: var(--dm-text-heading);
+}
+
+html[data-theme="dark"] .contact-intro {
+    color: var(--dm-text-muted);
+}
+
+html[data-theme="dark"] .contact-form label {
+    color: var(--dm-text);
+}
+
+html[data-theme="dark"] .contact-form input,
+html[data-theme="dark"] .contact-form textarea {
+    background: var(--dm-bg-input);
+    border-color: var(--dm-border);
+    color: var(--dm-text);
+}
+
+html[data-theme="dark"] .contact-form input::placeholder,
+html[data-theme="dark"] .contact-form textarea::placeholder {
+    color: #605555;
+}
+
+
+/* --- MENÚ HERO --- */
+html[data-theme="dark"] .menu-hero {
+    background-color: var(--dm-menu-hero-bg);
+}

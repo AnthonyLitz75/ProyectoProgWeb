@@ -1,0 +1,234 @@
+/* ==========================================================================
+   main-interactive.css  –  Estilos para Etapa 3 (JavaScript interactivo)
+   Carrusel hero, Navbar scrolled/active, Validación de formulario
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. NAVBAR INTERACTIVA
+   -------------------------------------------------------------------------- */
+
+/* Sombra más intensa y fondo ligeramente más oscuro al hacer scroll */
+.navbar--scrolled {
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+    background-color: #2c1a1d;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Enlace activo en la navegación */
+.nav-links a.nav-active {
+    color: var(--color-gold);
+    border-bottom: 2px solid var(--color-gold);
+    padding-bottom: 2px;
+}
+
+
+/* --------------------------------------------------------------------------
+   2. CARRUSEL HERO AUTOMÁTICO
+   -------------------------------------------------------------------------- */
+
+/* Contenedor – reutiliza las reglas de .hero */
+.hero.hero-carousel {
+    overflow: hidden;
+    padding: 0;           /* las slides cubren todo */
+}
+
+/* Cada diapositiva ocupa el 100% del hero */
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    background-size:   cover;
+    background-position: center;
+    background-repeat:   no-repeat;
+    opacity: 0;
+    transition: opacity 1s ease;
+    z-index: 0;
+}
+
+/* Diapositiva activa */
+.hero-slide--active {
+    opacity: 1;
+    z-index: 1;
+}
+
+/* Imágenes de cada slide */
+.hero-slide--1 { background-image: url('../../assets/images/paisaje4.jpg'); }
+.hero-slide--2 { background-image: url('../../assets/images/Intapalka2PAISAJE.jpg'); }
+.hero-slide--3 { background-image: url('../../assets/images/bodegass.jpg'); }
+.hero-slide--4 { background-image: url('../../assets/images/lugar-vino.jpg'); }
+
+/* Overlay oscuro sobre las imágenes */
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.65));
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* El contenido debe estar sobre el overlay */
+.hero.hero-carousel .hero-content {
+    position: relative;
+    z-index: 3;
+}
+
+/* Botones anterior / siguiente */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 4;
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    color: var(--color-white);
+    font-size: 2.2rem;
+    line-height: 1;
+    width:  52px;
+    height: 52px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.25s, border-color 0.25s;
+    padding: 0;
+}
+
+.carousel-btn:hover,
+.carousel-btn:focus-visible {
+    background: rgba(229, 179, 130, 0.5);
+    border-color: var(--color-gold);
+    outline: none;
+}
+
+.carousel-btn-prev { left:  20px; }
+.carousel-btn-next { right: 20px; }
+
+/* Puntos indicadores */
+.carousel-dots {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+    display: flex;
+    gap: 10px;
+}
+
+.carousel-dot {
+    width:  11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.25s, border-color 0.25s;
+}
+
+.carousel-dot--active {
+    background: var(--color-gold);
+    border-color: var(--color-gold);
+}
+
+.carousel-dot:hover,
+.carousel-dot:focus-visible {
+    background: rgba(229, 179, 130, 0.6);
+    outline: none;
+}
+
+/* Ocultar botones hero en pantallas pequeñas */
+@media (max-width: 600px) {
+    .hero-carousel .carousel-btn { display: none; }
+}
+
+
+/* --------------------------------------------------------------------------
+   2B. CARRUSEL DE TOURS (Sección #tours con flechas circulares ‹ ›)
+   -------------------------------------------------------------------------- */
+.tour-carousel {
+    position: relative;
+    padding-left: 80px;
+    padding-right: 80px;
+}
+
+.tour-slides-wrapper {
+    position: relative;
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+.tour-slide {
+    display: none;
+    animation: tourFadeIn 0.45s ease forwards;
+}
+
+.tour-slide.tour-slide--active {
+    display: grid;
+}
+
+@keyframes tourFadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Misma flecha circular de la imagen subida */
+.tour-btn-prev,
+.tour-btn-next {
+    background: rgba(45, 32, 34, 0.68);
+    border: 2px solid rgba(255, 255, 255, 0.65);
+    color: var(--color-white);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.tour-btn-prev { left: 18px; }
+.tour-btn-next { right: 18px; }
+
+.tour-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 32px;
+}
+
+.tour-dot {
+    border-color: var(--color-brand-primary);
+}
+
+.tour-dot.carousel-dot--active {
+    background: var(--color-brand-primary);
+    border-color: var(--color-brand-primary);
+}
+
+@media (max-width: 900px) {
+    .tour-carousel {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .tour-slide.tour-slide--active {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .tour-btn-prev { left: 10px; }
+    .tour-btn-next { right: 10px; }
+}
+
+
+/* --------------------------------------------------------------------------
+   3. VALIDACIÓN DE FORMULARIO – ESTADOS DE CAMPO
+   -------------------------------------------------------------------------- */
+
+/* Borde verde al tener contenido válido */
+.contact-form input.field--success,
+.contact-form textarea.field--success {
+    border-color: var(--color-green-bright);
+    box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+}

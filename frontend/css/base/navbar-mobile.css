@@ -1,0 +1,56 @@
+
+@keyframes navSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 14px 18px;
+  }
+
+  .logo {
+    font-size: 1.22em;
+    letter-spacing: 1.5px;
+  }
+
+  .logo-symbol {
+    width: 32px;
+    height: 32px;
+  }
+
+  .nav-links a {
+    font-size: 0.98em;
+    padding: 12px 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. BOTONES Y UTILIDADES COMPARTIDAS
+   -------------------------------------------------------------------------- */
+.btn {
+  background-color: var(--reserve-color);
+  color: var(--color-white);
+  border: none;
+  border-radius: var(--radius-xs);
+  padding: 10px 22px;
+  cursor: pointer;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.9em;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  transition:
+    background-color 0.3s ease,
+    transform 0.25s ease,
+    box-shadow 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
