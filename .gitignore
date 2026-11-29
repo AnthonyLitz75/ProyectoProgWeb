@@ -33,3 +33,5 @@ reports/
 Thumbs.db
 
 AGENTS.md
+docs/
+tests/
