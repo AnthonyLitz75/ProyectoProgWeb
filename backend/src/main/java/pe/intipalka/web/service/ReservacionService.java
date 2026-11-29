@@ -31,25 +31,22 @@ public class ReservacionService {
 
     private static final Map<String, String> NOMBRES_ZONA = Map.of(
             "terraza", "Terraza Rústica con Vista a Viñedos",
-            "salon",   "Salón Principal Climatizado",
-            "cava",    "Cava de Vinos Privada"
-    );
+            "salon", "Salón Principal Climatizado",
+            "cava", "Cava de Vinos Privada");
 
     private static final Map<String, String> NOMBRES_MOTIVO = Map.of(
-            "casual",      "Almuerzo / Cena Casual",
+            "casual", "Almuerzo / Cena Casual",
             "aniversario", "Aniversario / Pareja",
-            "cumpleanos",  "Cumpleaños",
-            "negocios",    "Reunión de Negocios",
-            "otro",        "Ocasión Especial"
-    );
+            "cumpleanos", "Cumpleaños",
+            "negocios", "Reunión de Negocios",
+            "otro", "Ocasión Especial");
 
     private final ReservacionRepository reservacionRepository;
     private final MesaRepository mesaRepository;
 
     public ReservacionService(
             ReservacionRepository reservacionRepository,
-            MesaRepository mesaRepository
-    ) {
+            MesaRepository mesaRepository) {
         this.reservacionRepository = reservacionRepository;
         this.mesaRepository = mesaRepository;
     }
@@ -70,8 +67,7 @@ public class ReservacionService {
                         m.getZone(),
                         m.getSeats(),
                         m.getStatus(),
-                        "Libre".equalsIgnoreCase(m.getStatus()) ? "Disponible" : "No disponible"
-                ))
+                        "Libre".equalsIgnoreCase(m.getStatus()) ? "Disponible" : "No disponible"))
                 .toList();
     }
 
@@ -79,8 +75,8 @@ public class ReservacionService {
     public void actualizarEstadoMesa(String nombreMesa, String estado, String cliente) {
         String estadoLimpio = switch (estado != null ? estado.trim() : "Libre") {
             case "Reservada" -> "Reservada";
-            case "Ocupada"   -> "Ocupada";
-            default          -> "Libre";
+            case "Ocupada" -> "Ocupada";
+            default -> "Libre";
         };
         String clienteFinal = "Libre".equals(estadoLimpio)
                 ? "Disponible"
@@ -93,8 +89,10 @@ public class ReservacionService {
     }
 
     public Reservacion consultarPorCodigo(String codigo) {
-        return reservacionRepository.findByCodigo(codigo)
-                .orElseThrow(() -> new ResourceNotFoundException("No se encontró una reservación con el código " + codigo));
+        String norm = normalizarCodigoReserva(codigo);
+        return reservacionRepository.findByCodigo(norm)
+                .orElseThrow(
+                        () -> new ResourceNotFoundException("No se encontró una reservación con el código " + norm));
     }
 
     public LocalDate validarFechaYHorario(String dateStr, String timeStr) {
@@ -114,7 +112,7 @@ public class ReservacionService {
             throw new BusinessRuleException("Los domingos el restaurante permanece cerrado");
         }
 
-        String hora = (timeStr != null && !timeStr.isBlank()) ? timeStr.trim() : "12:00";
+        LocalTime hora = parsearHoraReserva(timeStr);
         validarHorarioReserva(fechaReserva, hora);
         return fechaReserva;
     }
@@ -122,8 +120,8 @@ public class ReservacionService {
     @Transactional
     public Reservacion crearReservacion(CrearReservaRequest req) {
         LocalDate fechaReserva = validarFechaYHorario(req.date(), req.time());
-        String hora = (req.time() != null && !req.time().isBlank()) ? req.time().trim() : "12:00";
-        LocalTime horaSolicitada = LocalTime.parse(hora);
+        LocalTime horaSolicitada = parsearHoraReserva(req.time());
+        String hora = horaSolicitada.toString();
 
         String mesaAsignada = (req.tableNumber() != null && !req.tableNumber().isBlank())
                 ? req.tableNumber().trim()
@@ -156,8 +154,8 @@ public class ReservacionService {
             long minutosDiferencia = Math.abs(Duration.between(horaExistente, horaSolicitada).toMinutes());
             if (minutosDiferencia < MINUTOS_FRANJA_RESERVA) {
                 throw new BusinessRuleException(
-                        "La mesa " + mesaAsignada + " ya tiene una reservación en esa fecha y franja horaria (" + r.getTime() + ")"
-                );
+                        "La mesa " + mesaAsignada + " ya tiene una reservación en esa fecha y franja horaria ("
+                                + r.getTime() + ")");
             }
         }
     }
@@ -166,12 +164,13 @@ public class ReservacionService {
         return LocalDate.now().equals(fechaReserva) && "Libre".equalsIgnoreCase(mesa.getStatus());
     }
 
-    private Reservacion construirReservacion(CrearReservaRequest req, LocalDate fechaReserva, String hora, String mesaAsignada) {
+    private Reservacion construirReservacion(CrearReservaRequest req, LocalDate fechaReserva, String hora,
+            String mesaAsignada) {
         String codigo = resolverCodigoReservaAutoritativo(req.code());
         String rawZona = req.zone() != null ? req.zone().trim() : "terraza";
-        String zonaTexto = NOMBRES_ZONA.getOrDefault(rawZona.toLowerCase(), rawZona);
+        String zonaTexto = NOMBRES_ZONA.getOrDefault(rawZona.toLowerCase(Locale.ROOT), rawZona);
         String rawMotivo = req.occasion() != null ? req.occasion().trim() : "casual";
-        String motivoTexto = NOMBRES_MOTIVO.getOrDefault(rawMotivo.toLowerCase(), rawMotivo);
+        String motivoTexto = NOMBRES_MOTIVO.getOrDefault(rawMotivo.toLowerCase(Locale.ROOT), rawMotivo);
 
         Reservacion r = new Reservacion();
         r.setCode(codigo);
@@ -193,10 +192,7 @@ public class ReservacionService {
         if (rawCode == null || rawCode.isBlank()) {
             return generarCodigoReservaUnico();
         }
-        String norm = rawCode.trim().toUpperCase(Locale.ROOT);
-        if (!norm.startsWith("#")) {
-            norm = "#" + norm;
-        }
+        String norm = normalizarCodigoReserva(rawCode);
         if (!CODIGO_RESERVA_PATTERN.matcher(norm).matches()) {
             throw new BusinessRuleException("Código de reservación inválido; debe iniciar con #INT- o #RES-");
         }
@@ -206,13 +202,16 @@ public class ReservacionService {
         return norm;
     }
 
-    private void validarHorarioReserva(LocalDate fecha, String hora) {
-        LocalTime lt;
+    private LocalTime parsearHoraReserva(String timeStr) {
+        String hora = (timeStr != null && !timeStr.isBlank()) ? timeStr.trim() : "12:00";
         try {
-            lt = LocalTime.parse(hora);
+            return LocalTime.parse(hora);
         } catch (Exception ex) {
             throw new BusinessRuleException("Formato de hora inválido (usa HH:mm)");
         }
+    }
+
+    private void validarHorarioReserva(LocalDate fecha, LocalTime lt) {
         boolean esSabado = DayOfWeek.SATURDAY.equals(fecha.getDayOfWeek());
         LocalTime apertura = esSabado ? LocalTime.of(9, 0) : LocalTime.of(8, 0);
         LocalTime cierre = esSabado ? LocalTime.of(13, 0) : LocalTime.of(17, 30);
@@ -238,13 +237,13 @@ public class ReservacionService {
 
     @Transactional
     public Reservacion cambiarEstadoReserva(String codigo, String nuevoEstado) {
-        String norm = codigo.startsWith("#") ? codigo : "#" + codigo;
+        String norm = normalizarCodigoReserva(codigo);
         consultarPorCodigo(norm);
-        String estadoNormalizado = switch (nuevoEstado != null ? nuevoEstado.trim().toLowerCase() : "") {
-            case "pendiente"  -> "Pendiente";
+        String estadoNormalizado = switch (nuevoEstado != null ? nuevoEstado.trim().toLowerCase(Locale.ROOT) : "") {
+            case "pendiente" -> "Pendiente";
             case "confirmada" -> "Confirmada";
-            case "en mesa"    -> "En Mesa";
-            case "cancelada"  -> "Cancelada";
+            case "en mesa" -> "En Mesa";
+            case "cancelada" -> "Cancelada";
             default -> throw new BusinessRuleException("Estado de reservación inválido: " + nuevoEstado);
         };
 
@@ -271,14 +270,13 @@ public class ReservacionService {
             mesaRepository.findByNombre(nombreMesa)
                     .filter(m -> !"Ocupada".equalsIgnoreCase(m.getStatus()))
                     .ifPresent(m -> mesaRepository.updateEstadoYCliente(
-                            nombreMesa, "Reservada", reserva.getName() + " (" + reserva.getTime() + ")"
-                    ));
+                            nombreMesa, "Reservada", reserva.getName() + " (" + reserva.getTime() + ")"));
         }
     }
 
     @Transactional
     public void eliminarYLiberarReserva(String codigo) {
-        String norm = codigo.startsWith("#") ? codigo : "#" + codigo;
+        String norm = normalizarCodigoReserva(codigo);
         reservacionRepository.findByCodigo(norm).ifPresent(this::liberarMesaSiCorresponde);
         reservacionRepository.deleteByCodigo(norm);
     }
@@ -289,13 +287,27 @@ public class ReservacionService {
             return;
         }
         mesaRepository.findByNombre(nombreMesa).ifPresent(mesa -> {
+            if ("Ocupada".equalsIgnoreCase(mesa.getStatus())) {
+                return;
+            }
             String guest = mesa.getGuest() != null ? mesa.getGuest() : "";
-            boolean perteneceAReserva = res.getName() != null && guest.startsWith(res.getName());
-            boolean reservadaHoy = LocalDate.now().toString().equals(res.getDate())
-                    && "Reservada".equalsIgnoreCase(mesa.getStatus());
-            if (perteneceAReserva || reservadaHoy) {
+            boolean coincideCliente = res.getName() != null
+                    && !res.getName().isBlank()
+                    && guest.startsWith(res.getName());
+            boolean coincideHora = res.getTime() != null
+                    && !res.getTime().isBlank()
+                    && guest.contains(res.getTime());
+            if (coincideCliente && coincideHora) {
                 mesaRepository.updateEstadoYCliente(nombreMesa, "Libre", "Disponible");
             }
         });
+    }
+
+    private String normalizarCodigoReserva(String codigo) {
+        if (codigo == null) {
+            return "";
+        }
+        String trimmed = codigo.trim().toUpperCase(Locale.ROOT);
+        return trimmed.startsWith("#") ? trimmed : "#" + trimmed;
     }
 }

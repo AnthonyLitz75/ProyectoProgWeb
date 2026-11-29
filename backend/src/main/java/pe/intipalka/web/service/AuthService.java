@@ -31,7 +31,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * CAPA DE SERVICIO: Autenticación segura (PBKDF2 con salt + tokens HMAC-SHA256 con jti revocable en PostgreSQL).
+ * CAPA DE SERVICIO: Autenticación segura (PBKDF2 con salt + tokens HMAC-SHA256
+ * con jti revocable en PostgreSQL).
  */
 @Service
 public class AuthService {
@@ -48,16 +49,14 @@ public class AuthService {
 
     public AuthService(
             UsuarioRepository usuarioRepository,
-            @Value("${app.auth.secret:}") String configuredSecret
-    ) {
+            @Value("${app.auth.secret:}") String configuredSecret) {
         this(usuarioRepository, null, configuredSecret, null);
     }
 
     public AuthService(
             UsuarioRepository usuarioRepository,
             TokenRevocadoRepository tokenRevocadoRepository,
-            @Value("${app.auth.secret:}") String configuredSecret
-    ) {
+            @Value("${app.auth.secret:}") String configuredSecret) {
         this(usuarioRepository, tokenRevocadoRepository, configuredSecret, null);
     }
 
@@ -66,8 +65,7 @@ public class AuthService {
             UsuarioRepository usuarioRepository,
             TokenRevocadoRepository tokenRevocadoRepository,
             @Value("${app.auth.secret:}") String configuredSecret,
-            Environment environment
-    ) {
+            Environment environment) {
         this.usuarioRepository = usuarioRepository;
         this.tokenRevocadoRepository = tokenRevocadoRepository;
         String trimmed = configuredSecret != null ? configuredSecret.trim() : "";
@@ -89,14 +87,19 @@ public class AuthService {
         private static final long serialVersionUID = 1L;
     }
 
-    private record ParsedToken(String username, String rol, long exp, String jti) {}
+    private record ParsedToken(String username, String rol, long exp, String jti) {
+    }
 
     @Transactional
     public LoginResponse autenticar(LoginRequest request) {
+        if (request == null || request.username() == null || request.password() == null) {
+            throw new BusinessRuleException("Credenciales inválidas");
+        }
+
         Usuario usuario = usuarioRepository.findActiveByUsername(request.username().trim())
                 .orElseThrow(() -> new BusinessRuleException("Credenciales inválidas"));
 
-        String passwordPlano = request.password().trim();
+        String passwordPlano = request.password();
         String storedHash = usuario.getPasswordHash() != null ? usuario.getPasswordHash() : "";
 
         boolean coincide;
@@ -106,8 +109,7 @@ public class AuthService {
             String hashIngresado = calcularSha256(passwordPlano);
             coincide = MessageDigest.isEqual(
                     hashIngresado.getBytes(StandardCharsets.UTF_8),
-                    storedHash.getBytes(StandardCharsets.UTF_8)
-            );
+                    storedHash.getBytes(StandardCharsets.UTF_8));
             // Migrar transparentemente hashes SHA-256 heredados a PBKDF2 con salt
             if (coincide) {
                 usuarioRepository.actualizarPasswordHash(usuario.getIdUsuario(), hashPbkdf2(passwordPlano));
@@ -126,8 +128,7 @@ public class AuthService {
                 usuario.getUsername(),
                 usuario.getNombreCompleto(),
                 usuario.getRol(),
-                usuario.getEmail()
-        );
+                usuario.getEmail());
     }
 
     public String generarToken(Usuario usuario) {
@@ -159,9 +160,8 @@ public class AuthService {
         }
         Instant now = Instant.now();
         tokenRevocadoRepository.limpiarExpirados(now);
-        parsearYVerificar(token).ifPresent(claims ->
-                tokenRevocadoRepository.revocar(claims.jti(), Instant.ofEpochSecond(claims.exp()))
-        );
+        parsearYVerificar(token).ifPresent(
+                claims -> tokenRevocadoRepository.revocar(claims.jti(), Instant.ofEpochSecond(claims.exp())));
     }
 
     private Optional<ParsedToken> parsearYVerificar(String token) {
@@ -210,19 +210,42 @@ public class AuthService {
         SECURE_RANDOM.nextBytes(salt);
         byte[] hash = derivePbkdf2(textoPlano, salt, PBKDF2_ITERATIONS, PBKDF2_KEY_BITS);
         return PBKDF2_PREFIX
+                + PBKDF2_ITERATIONS
+                + "$"
                 + Base64.getEncoder().encodeToString(salt)
                 + "$"
                 + Base64.getEncoder().encodeToString(hash);
     }
 
     public static boolean verificarPbkdf2(String textoPlano, String storedHash) {
+        if (textoPlano == null || storedHash == null || !storedHash.startsWith(PBKDF2_PREFIX)) {
+            return false;
+        }
         try {
             String withoutPrefix = storedHash.substring(PBKDF2_PREFIX.length());
-            String[] parts = withoutPrefix.split("\\$", 2);
-            if (parts.length != 2) return false;
-            byte[] salt = Base64.getDecoder().decode(parts[0]);
-            byte[] expected = Base64.getDecoder().decode(parts[1]);
-            byte[] actual = derivePbkdf2(textoPlano, salt, PBKDF2_ITERATIONS, expected.length * 8);
+            String[] parts = withoutPrefix.split("\\$");
+            int iterations;
+            byte[] salt;
+            byte[] expected;
+
+            if (parts.length == 3) {
+                iterations = Integer.parseInt(parts[0]);
+                if (iterations <= 0) {
+                    return false;
+                }
+                salt = Base64.getDecoder().decode(parts[1]);
+                expected = Base64.getDecoder().decode(parts[2]);
+            } else if (parts.length == 2) {
+                // Compatibilidad con hashes PBKDF2 generados antes de guardar el conteo de
+                // iteraciones
+                iterations = PBKDF2_ITERATIONS;
+                salt = Base64.getDecoder().decode(parts[0]);
+                expected = Base64.getDecoder().decode(parts[1]);
+            } else {
+                return false;
+            }
+
+            byte[] actual = derivePbkdf2(textoPlano, salt, iterations, expected.length * 8);
             return MessageDigest.isEqual(expected, actual);
         } catch (Exception ex) {
             return false;
@@ -230,12 +253,14 @@ public class AuthService {
     }
 
     private static byte[] derivePbkdf2(String textoPlano, byte[] salt, int iterations, int keyBits) {
+        PBEKeySpec spec = new PBEKeySpec(textoPlano.toCharArray(), salt, iterations, keyBits);
         try {
-            PBEKeySpec spec = new PBEKeySpec(textoPlano.toCharArray(), salt, iterations, keyBits);
             SecretKeyFactory skf = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256");
             return skf.generateSecret(spec).getEncoded();
         } catch (NoSuchAlgorithmException | InvalidKeySpecException ex) {
             throw new IllegalStateException("Algoritmo PBKDF2WithHmacSHA256 no disponible", ex);
+        } finally {
+            spec.clearPassword();
         }
     }
 

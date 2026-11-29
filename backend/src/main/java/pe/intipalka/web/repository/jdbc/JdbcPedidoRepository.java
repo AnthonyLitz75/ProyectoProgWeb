@@ -46,8 +46,7 @@ public class JdbcPedidoRepository implements PedidoRepository {
         List<Pedido> pedidos = jdbc.query(
                 "SELECT * FROM pedidos WHERE es_historico = ? ORDER BY id_pedido DESC",
                 PEDIDO_MAPPER,
-                esHistorico
-        );
+                esHistorico);
         cargarDetallesEnLote(pedidos);
         return pedidos;
     }
@@ -57,15 +56,16 @@ public class JdbcPedidoRepository implements PedidoRepository {
         List<Pedido> list = jdbc.query(
                 "SELECT * FROM pedidos WHERE UPPER(codigo_pedido) = UPPER(?)",
                 PEDIDO_MAPPER,
-                codigoPedido
-        );
-        if (list.isEmpty()) return Optional.empty();
+                codigoPedido);
+        if (list.isEmpty())
+            return Optional.empty();
         cargarDetallesEnLote(list);
         return Optional.of(list.get(0));
     }
 
     private void cargarDetallesEnLote(List<Pedido> pedidos) {
-        if (pedidos.isEmpty()) return;
+        if (pedidos.isEmpty())
+            return;
         Map<Integer, Pedido> porId = new LinkedHashMap<>();
         for (Pedido p : pedidos) {
             porId.put(p.getIdPedido(), p);
@@ -99,8 +99,7 @@ public class JdbcPedidoRepository implements PedidoRepository {
                         det.setCustomNote(rs.getString("nota_personalizacion"));
                         target.getItems().add(det);
                     }
-                }
-        );
+                });
     }
 
     @Override
@@ -130,45 +129,46 @@ public class JdbcPedidoRepository implements PedidoRepository {
                 pedido.getTotal(),
                 pedido.getStage() != null ? pedido.getStage() : 0,
                 pedido.isPaid(),
-                pedido.getCreatedAt()
-        );
+                pedido.getCreatedAt());
         pedido.setIdPedido(idGenerado);
 
-        String insertDetalle = """
-                INSERT INTO detalle_pedidos (id_pedido, id_plato, nombre_plato, cantidad, precio_unitario, nota_personalizacion)
-                VALUES (?, (SELECT id_plato FROM platos WHERE codigo_slug = ? LIMIT 1), ?, ?, ?, ?)
-                """;
-        for (DetallePedido item : pedido.getItems()) {
-            jdbc.update(
-                    insertDetalle,
-                    idGenerado,
-                    item.getBaseId(),
-                    item.getName(),
-                    item.getQty(),
-                    item.getPrice(),
-                    item.getCustomNote() != null ? item.getCustomNote() : ""
-            );
+        List<DetallePedido> items = pedido.getItems();
+        if (items != null && !items.isEmpty()) {
+            String insertDetalle = """
+                    INSERT INTO detalle_pedidos (id_pedido, id_plato, nombre_plato, cantidad, precio_unitario, nota_personalizacion)
+                    VALUES (?, (SELECT id_plato FROM platos WHERE codigo_slug = ? LIMIT 1), ?, ?, ?, ?)
+                    """;
+            jdbc.batchUpdate(insertDetalle, items, items.size(), (ps, item) -> {
+                ps.setInt(1, idGenerado);
+                ps.setString(2, item.getBaseId());
+                ps.setString(3, item.getName());
+                ps.setInt(4, item.getQty());
+                ps.setBigDecimal(5, item.getPrice());
+                ps.setString(6, item.getCustomNote() != null ? item.getCustomNote() : "");
+            });
         }
         return findByCodigo(pedido.getCode()).orElse(pedido);
     }
 
     @Override
     public void updateEtapa(String codigoPedido, int nuevaEtapa) {
-        jdbc.update("UPDATE pedidos SET etapa = ? WHERE UPPER(codigo_pedido) = UPPER(?)", nuevaEtapa, codigoPedido);
+        jdbc.update(
+                "UPDATE pedidos SET etapa = ?, cancelado = (? = -1) WHERE UPPER(codigo_pedido) = UPPER(?)",
+                nuevaEtapa,
+                nuevaEtapa,
+                codigoPedido);
     }
 
     @Override
     public boolean togglePagado(String codigoPedido) {
-        int updated = jdbc.update("UPDATE pedidos SET pagado = NOT pagado WHERE UPPER(codigo_pedido) = UPPER(?)", codigoPedido);
-        if (updated == 0) {
+        List<Boolean> result = jdbc.query(
+                "UPDATE pedidos SET pagado = NOT pagado WHERE UPPER(codigo_pedido) = UPPER(?) RETURNING pagado",
+                (rs, rowNum) -> rs.getBoolean(1),
+                codigoPedido);
+        if (result.isEmpty()) {
             throw new ResourceNotFoundException("Pedido no encontrado: " + codigoPedido);
         }
-        Boolean pagado = jdbc.queryForObject(
-                "SELECT pagado FROM pedidos WHERE UPPER(codigo_pedido) = UPPER(?)",
-                Boolean.class,
-                codigoPedido
-        );
-        return Boolean.TRUE.equals(pagado);
+        return Boolean.TRUE.equals(result.get(0));
     }
 
     @Override

@@ -3,6 +3,7 @@ package pe.intipalka.web.controller;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import pe.intipalka.web.config.AdminAuthInterceptor;
@@ -15,7 +16,7 @@ import pe.intipalka.web.service.AuthService;
 import java.util.Map;
 
 /**
- * CONTROLADOR MVC/REST: Autenticación Administrativa y Diagnóstico de Conexión PostgreSQL.
+ * CONTROLADOR MVC/REST: Autenticación Administrativa y Diagnóstico de Conexión.
  */
 @RestController
 @RequestMapping("/api/v1")
@@ -30,15 +31,20 @@ public class AuthController {
     @PostMapping("/auth/login")
     public ResponseEntity<ApiResponse<LoginResponse>> login(
             @Valid @RequestBody LoginRequest request,
-            HttpServletRequest httpRequest
-    ) {
+            HttpServletRequest httpRequest) {
         LoginResponse usuario = authService.autenticar(request);
+
+        // Prevenir Session Fixation rotando cualquier sesión previa antes de autenticar
+        HttpSession oldSession = httpRequest.getSession(false);
+        if (oldSession != null) {
+            oldSession.invalidate();
+        }
         HttpSession session = httpRequest.getSession(true);
         session.setAttribute(
                 AdminAuthInterceptor.SESSION_ADMIN_KEY,
-                new AuthService.AdminPrincipal(usuario.username(), usuario.rol())
-        );
-        return ResponseEntity.ok(ApiResponse.exito("Autenticación exitosa en PostgreSQL", usuario));
+                new AuthService.AdminPrincipal(usuario.username(), usuario.rol()));
+
+        return ResponseEntity.ok(ApiResponse.exito("Autenticación exitosa", usuario));
     }
 
     @PostMapping("/auth/logout")
@@ -56,18 +62,22 @@ public class AuthController {
 
     @GetMapping("/auth/me")
     public ResponseEntity<ApiResponse<AuthService.AdminPrincipal>> me(HttpServletRequest httpRequest) {
-        AuthService.AdminPrincipal principal =
-                (AuthService.AdminPrincipal) httpRequest.getAttribute(AdminAuthInterceptor.ATTR_ADMIN_USER);
+        AuthService.AdminPrincipal principal = (AuthService.AdminPrincipal) httpRequest
+                .getAttribute(AdminAuthInterceptor.ATTR_ADMIN_USER);
         return ResponseEntity.ok(ApiResponse.exito("Sesión administrativa válida", principal));
     }
 
     @GetMapping("/health")
-    public ResponseEntity<ApiResponse<Map<String, Object>>> healthCheck(HttpServletRequest request) {
+    public ResponseEntity<ApiResponse> healthCheck(HttpServletRequest request) {
         Map<String, Object> completo = DatabaseConnectionSingleton.getInstance().checkDatabaseHealth();
+        boolean conectado = Boolean.TRUE.equals(completo.get("conectado"));
         boolean esAdmin = request.getAttribute(AdminAuthInterceptor.ATTR_ADMIN_USER) != null;
-        Map<String, Object> dbStatus = esAdmin
-                ? completo
-                : Map.of("conectado", Boolean.TRUE.equals(completo.get("conectado")));
+        Map<String, Object> dbStatus = esAdmin ? completo : Map.of("conectado", conectado);
+
+        if (!conectado) {
+            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+                    .body(ApiResponse.error("Base de datos no disponible"));
+        }
         return ResponseEntity.ok(ApiResponse.exito("Servidor MVC El Intipalka operativo", dbStatus));
     }
 }

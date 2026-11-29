@@ -9,6 +9,7 @@ import pe.intipalka.web.repository.ReservacionRepository;
 import java.sql.Date;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 
 @Repository
@@ -46,14 +47,14 @@ public class JdbcReservacionRepository implements ReservacionRepository {
 
     @Override
     public Optional<Reservacion> findByCodigo(String codigoReserva) {
-        String normalizado = codigoReserva != null && !codigoReserva.startsWith("#")
-                ? "#" + codigoReserva.trim()
-                : (codigoReserva != null ? codigoReserva.trim() : "");
+        String trimmed = codigoReserva != null ? codigoReserva.trim() : "";
+        String normalizado = (!trimmed.isEmpty() && !trimmed.startsWith("#"))
+                ? "#" + trimmed
+                : trimmed;
         List<Reservacion> list = jdbc.query(
                 "SELECT * FROM reservaciones WHERE UPPER(codigo_reserva) = UPPER(?)",
                 ROW_MAPPER,
-                normalizado
-        );
+                normalizado);
         return list.stream().findFirst();
     }
 
@@ -84,11 +85,11 @@ public class JdbcReservacionRepository implements ReservacionRepository {
                     cantidad_personas, id_zona, zona_texto, id_mesa, mesa_asignada,
                     motivo_visita, notas_especiales, estado
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                ON CONFLICT (codigo_reserva) DO UPDATE SET
-                    estado = EXCLUDED.estado
+                RETURNING id_reservacion
                 """;
-        jdbc.update(
+        Integer idGenerado = jdbc.queryForObject(
                 sql,
+                Integer.class,
                 r.getCode(),
                 r.getName(),
                 r.getPhone() != null ? r.getPhone() : "",
@@ -102,9 +103,9 @@ public class JdbcReservacionRepository implements ReservacionRepository {
                 r.getTableNumber(),
                 r.getOccasion(),
                 r.getNotes() != null ? r.getNotes() : "",
-                r.getStatus() != null ? r.getStatus() : "Pendiente"
-        );
-        return findByCodigo(r.getCode()).orElse(r);
+                r.getStatus() != null ? r.getStatus() : "Pendiente");
+        r.setIdReservacion(idGenerado);
+        return r;
     }
 
     @Override
@@ -112,8 +113,7 @@ public class JdbcReservacionRepository implements ReservacionRepository {
         jdbc.update(
                 "UPDATE reservaciones SET estado = ? WHERE UPPER(codigo_reserva) = UPPER(?)",
                 nuevoEstado,
-                codigoReserva
-        );
+                codigoReserva);
     }
 
     @Override
@@ -123,15 +123,16 @@ public class JdbcReservacionRepository implements ReservacionRepository {
 
     @Override
     public Integer findZonaIdByTexto(String zonaTexto) {
-        String z = zonaTexto != null ? zonaTexto.toLowerCase() : "";
+        String z = zonaTexto != null ? zonaTexto.toLowerCase(Locale.ROOT) : "";
         String codigo = "terraza";
-        if (z.contains("salon") || z.contains("salón")) codigo = "salon";
-        else if (z.contains("cava")) codigo = "cava";
+        if (z.contains("salon") || z.contains("salón"))
+            codigo = "salon";
+        else if (z.contains("cava"))
+            codigo = "cava";
         List<Integer> ids = jdbc.query(
                 "SELECT id_zona FROM zonas_restaurante WHERE codigo = ?",
                 (rs, i) -> rs.getInt(1),
-                codigo
-        );
+                codigo);
         return ids.isEmpty() ? 1 : ids.get(0);
     }
 }

@@ -22,14 +22,17 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.TreeMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
 import java.util.regex.Pattern;
 
 /**
- * CAPA DE SERVICIO: Gestión transaccional de Pedidos/Comandas aplicando Strategy + Factory.
+ * CAPA DE SERVICIO: Gestión transaccional de Pedidos/Comandas aplicando
+ * Strategy + Factory.
  */
 @Service
 public class PedidoService {
@@ -43,8 +46,7 @@ public class PedidoService {
             "+ guarnición extra (papas/camote)", new BigDecimal("6.00"),
             "+ palta hass en láminas", new BigDecimal("5.00"),
             "+ queso andino / parmesano extra", new BigDecimal("5.00"),
-            "+ copa vino intipalka reserva", new BigDecimal("24.00")
-    );
+            "+ copa vino intipalka reserva", new BigDecimal("24.00"));
 
     private final PedidoRepository pedidoRepository;
     private final MesaRepository mesaRepository;
@@ -55,8 +57,7 @@ public class PedidoService {
             PedidoRepository pedidoRepository,
             MesaRepository mesaRepository,
             CuponRepository cuponRepository,
-            PlatoRepository platoRepository
-    ) {
+            PlatoRepository platoRepository) {
         this.pedidoRepository = pedidoRepository;
         this.mesaRepository = mesaRepository;
         this.cuponRepository = cuponRepository;
@@ -99,7 +100,8 @@ public class PedidoService {
         if (idCupon != null) {
             cuponRepository.incrementarUso(idCupon);
         }
-        mesaRepository.updateEstadoYCliente(mesaTexto, "Ocupada", guardado.getClientName() + " (" + guardado.getCode() + ")");
+        mesaRepository.updateEstadoYCliente(mesaTexto, "Ocupada",
+                guardado.getClientName() + " (" + guardado.getCode() + ")");
         return guardado;
     }
 
@@ -107,11 +109,13 @@ public class PedidoService {
             List<CrearPedidoRequest.ItemPedidoDto> itemsReq,
             Pedido nuevo,
             Map<Integer, Integer> demandaPorPlato,
-            Map<Integer, String> nombresPlato
-    ) {
+            Map<Integer, String> nombresPlato) {
         BigDecimal brutoItems = BigDecimal.ZERO;
         for (CrearPedidoRequest.ItemPedidoDto it : itemsReq) {
-            int cantidad = it.qty() != null && it.qty() > 0 ? it.qty() : 1;
+            if (it.qty() == null || it.qty() <= 0) {
+                throw new BusinessRuleException("La cantidad solicitada debe ser mayor a cero");
+            }
+            int cantidad = it.qty();
             String baseSlug = (it.baseId() != null && !it.baseId().isBlank())
                     ? it.baseId().trim()
                     : CodigoDocumentoFactory.generarSlugPlato(it.name());
@@ -149,8 +153,7 @@ public class PedidoService {
             if (stockActual < qtySolicitada) {
                 throw new BusinessRuleException(
                         "Stock insuficiente para \"" + nombresPlato.get(idPlato)
-                                + "\" (disponible: " + stockActual + ", solicitado: " + qtySolicitada + ")"
-                );
+                                + "\" (disponible: " + stockActual + ", solicitado: " + qtySolicitada + ")");
             }
         }
     }
@@ -173,11 +176,11 @@ public class PedidoService {
             CrearPedidoRequest req,
             String mesaTexto,
             BigDecimal brutoItems,
-            Cupon cuponAplicado
-    ) {
+            Cupon cuponAplicado) {
         DescuentoStrategy strategy = DescuentoStrategyFactory.crearDesdeCupon(cuponAplicado);
         BigDecimal montoDescuento = strategy.calcularDescuento(brutoItems);
-        BigDecimal totalFinal = brutoItems.subtract(montoDescuento).max(BigDecimal.ZERO).setScale(2, RoundingMode.HALF_UP);
+        BigDecimal totalFinal = brutoItems.subtract(montoDescuento).max(BigDecimal.ZERO).setScale(2,
+                RoundingMode.HALF_UP);
         BigDecimal subtotalGravado = totalFinal.divide(DIVISOR_IGV, 2, RoundingMode.HALF_UP);
         BigDecimal igv = totalFinal.subtract(subtotalGravado).setScale(2, RoundingMode.HALF_UP);
 
@@ -200,7 +203,7 @@ public class PedidoService {
         if (rawCode == null || rawCode.isBlank()) {
             return generarCodigoPedidoUnico();
         }
-        String norm = normalizarCodigoPedido(rawCode).toUpperCase(Locale.ROOT);
+        String norm = normalizarCodigoPedido(rawCode);
         if (!CODIGO_PEDIDO_PATTERN.matcher(norm).matches()) {
             throw new BusinessRuleException("Código de pedido inválido; debe iniciar con #INTI-");
         }
@@ -252,8 +255,20 @@ public class PedidoService {
     private BigDecimal calcularPrecioAutoritativo(BigDecimal precioBase, String notaPersonalizacion) {
         BigDecimal total = precioBase != null ? precioBase : BigDecimal.ZERO;
         if (notaPersonalizacion != null && !notaPersonalizacion.isBlank()) {
+            Set<String> opcionesAplicadas = new HashSet<>();
+            boolean tamanoAplicado = false;
             for (String token : notaPersonalizacion.split("•")) {
                 String key = token.trim().toLowerCase(Locale.ROOT);
+                if (!opcionesAplicadas.add(key)) {
+                    continue;
+                }
+                boolean esTamano = "porción pequeña".equals(key) || "porción grande".equals(key);
+                if (esTamano) {
+                    if (tamanoAplicado) {
+                        continue;
+                    }
+                    tamanoAplicado = true;
+                }
                 BigDecimal delta = DELTAS_PERSONALIZACION.get(key);
                 if (delta != null) {
                     total = total.add(delta);
@@ -267,7 +282,7 @@ public class PedidoService {
         if (codigo == null) {
             return "";
         }
-        String trimmed = codigo.trim();
+        String trimmed = codigo.trim().toUpperCase(Locale.ROOT);
         return trimmed.startsWith("#") ? trimmed : "#" + trimmed;
     }
 
