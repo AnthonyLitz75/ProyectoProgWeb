@@ -31,3 +31,5 @@ reports/
 .agent/
 .DS_Store
 Thumbs.db
+
+AGENTS.md
