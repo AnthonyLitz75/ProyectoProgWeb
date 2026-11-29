@@ -40,6 +40,7 @@ public class PedidoService {
     private static final BigDecimal DIVISOR_IGV = new BigDecimal("1.18");
     private static final BigDecimal PRECIO_MINIMO_PLATO = new BigDecimal("10.00");
     private static final Pattern CODIGO_PEDIDO_PATTERN = Pattern.compile("^#INTI-[A-Z0-9]{4,16}$");
+    private static final Set<String> OPCIONES_TAMANO = Set.of("porción pequeña", "porción grande");
     private static final Map<String, BigDecimal> DELTAS_PERSONALIZACION = Map.of(
             "porción pequeña", new BigDecimal("-8.00"),
             "porción grande", new BigDecimal("14.00"),
@@ -255,27 +256,30 @@ public class PedidoService {
     private BigDecimal calcularPrecioAutoritativo(BigDecimal precioBase, String notaPersonalizacion) {
         BigDecimal total = precioBase != null ? precioBase : BigDecimal.ZERO;
         if (notaPersonalizacion != null && !notaPersonalizacion.isBlank()) {
-            Set<String> opcionesAplicadas = new HashSet<>();
-            boolean tamanoAplicado = false;
-            for (String token : notaPersonalizacion.split("•")) {
-                String key = token.trim().toLowerCase(Locale.ROOT);
-                if (!opcionesAplicadas.add(key)) {
-                    continue;
-                }
-                boolean esTamano = "porción pequeña".equals(key) || "porción grande".equals(key);
-                if (esTamano) {
-                    if (tamanoAplicado) {
-                        continue;
-                    }
-                    tamanoAplicado = true;
-                }
-                BigDecimal delta = DELTAS_PERSONALIZACION.get(key);
-                if (delta != null) {
-                    total = total.add(delta);
-                }
-            }
+            total = total.add(calcularDeltaPersonalizacion(notaPersonalizacion));
         }
         return total.max(PRECIO_MINIMO_PLATO).setScale(2, RoundingMode.HALF_UP);
+    }
+
+    private BigDecimal calcularDeltaPersonalizacion(String notaPersonalizacion) {
+        BigDecimal deltaTotal = BigDecimal.ZERO;
+        Set<String> opcionesAplicadas = new HashSet<>();
+        boolean tamanoAplicado = false;
+
+        for (String token : notaPersonalizacion.split("•")) {
+            String key = token.trim().toLowerCase(Locale.ROOT);
+            if (!opcionesAplicadas.add(key)) {
+                continue;
+            }
+            if (OPCIONES_TAMANO.contains(key)) {
+                if (tamanoAplicado) {
+                    continue;
+                }
+                tamanoAplicado = true;
+            }
+            deltaTotal = deltaTotal.add(DELTAS_PERSONALIZACION.getOrDefault(key, BigDecimal.ZERO));
+        }
+        return deltaTotal;
     }
 
     private String normalizarCodigoPedido(String codigo) {

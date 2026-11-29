@@ -40,11 +40,13 @@
             <form id="adminLoginForm" class="admin-login-form" novalidate>
                 <div class="admin-field">
                     <label for="adminUser">Usuario</label>
-                    <input type="text" id="adminUser" placeholder="Usuario administrativo" autocomplete="username" required>
+                    <input type="text" id="adminUser" placeholder="Usuario administrativo" autocomplete="username"
+                        required>
                 </div>
                 <div class="admin-field">
                     <label for="adminPass">Contraseña</label>
-                    <input type="password" id="adminPass" placeholder="••••••••••••" autocomplete="current-password" required>
+                    <input type="password" id="adminPass" placeholder="••••••••••••" autocomplete="current-password"
+                        required>
                 </div>
                 <p class="admin-login-error" id="adminLoginError" hidden>
                     Credenciales incorrectas. Verifica tu usuario y contraseña.
@@ -377,13 +379,14 @@
                 <h2 class="admin-platos-heading" style="margin-top: 32px;">Cupones de Descuento Promocionales</h2>
                 <div class="admin-form-card" id="adminCouponsCard">
                     <form id="adminNewCouponForm" class="admin-coupon-create-row" novalidate>
-                        <input type="text" id="couponCodeInput" placeholder="Código (Ej. PISCO25)" required
-                            style="text-transform:uppercase;">
-                        <select id="couponTypeInput">
+                        <input type="text" id="couponCodeInput" placeholder="Código (Ej. PISCO25)"
+                            aria-label="Código del cupón" required style="text-transform:uppercase;">
+                        <select id="couponTypeInput" aria-label="Tipo de descuento del cupón">
                             <option value="percent">% Porcentaje de Dcto.</option>
                             <option value="fixed">S/ Monto Fijo de Dcto.</option>
                         </select>
-                        <input type="number" id="couponValInput" min="1" step="1" placeholder="Valor (Ej. 15)" required>
+                        <input type="number" id="couponValInput" min="1" step="1" placeholder="Valor (Ej. 15)"
+                            aria-label="Valor del descuento" required>
                         <button type="submit" class="admin-btn-save-dish">+ Crear Cupón</button>
                     </form>
                     <div class="admin-coupons-list" id="adminCouponsList">
@@ -588,7 +591,8 @@
 
                     <form id="adminLiveChatForm" class="admin-livechat-form" novalidate>
                         <input type="text" id="adminLiveChatInput"
-                            placeholder="Escribe una respuesta en vivo como Administrador para el cliente..." required>
+                            placeholder="Escribe una respuesta en vivo como Administrador para el cliente..."
+                            aria-label="Mensaje de respuesta en vivo para el cliente" required>
                         <button type="submit" class="admin-btn-save-dish">Enviar al Cliente ↗</button>
                     </form>
                 </div>
@@ -879,7 +883,7 @@
 
             <form class="inti-chat-form" id="adminFloatChatForm" novalidate>
                 <input type="text" id="adminFloatChatInput" placeholder="Responder al cliente como Admin..."
-                    autocomplete="off" required>
+                    aria-label="Responder al cliente desde el chat flotante" autocomplete="off" required>
                 <button type="submit" class="inti-chat-send">Enviar</button>
             </form>
         </div>
