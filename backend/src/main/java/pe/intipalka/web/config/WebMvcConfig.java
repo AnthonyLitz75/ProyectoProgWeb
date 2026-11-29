@@ -12,10 +12,10 @@ import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
-import java.nio.file.Paths;
-import java.util.Arrays;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.Arrays;
 
 /**
  * Configuración MVC:
@@ -34,7 +34,7 @@ public class WebMvcConfig implements WebMvcConfigurer {
 
     public WebMvcConfig(
             AdminAuthInterceptor adminAuthInterceptor,
-            @Value("${app.cors.allowed-origins:http://localhost:8080,http://127.0.0.1:8080,http://localhost:5500,http://127.0.0.1:5500}") String[] allowedOrigins,
+            @Value("${app.cors.allowed-origins:https://el-intipalka.vercel.app,http://localhost:8080,http://127.0.0.1:8080,http://localhost:5500,http://127.0.0.1:5500}") String[] allowedOrigins,
             Environment environment) {
         this.adminAuthInterceptor = adminAuthInterceptor;
         this.allowedOrigins = Arrays.stream(allowedOrigins)
