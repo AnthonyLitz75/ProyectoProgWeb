@@ -10,7 +10,7 @@ const enrichedPath = javaHome
   : process.env.PATH || "";
 
 export default defineConfig({
-  testDir: "./tests/e2e",
+  testDir: "../tests/e2e",
   timeout: 45_000,
   expect: { timeout: 10_000 },
   fullyParallel: false,
@@ -22,6 +22,7 @@ export default defineConfig({
     screenshot: "only-on-failure",
   },
   webServer: {
+    cwd: "../backend",
     command:
       process.platform === "win32"
         ? ".\\mvnw.cmd spring-boot:run -DskipTests"

@@ -1,17 +1,23 @@
 package pe.intipalka.web.config;
 
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.env.Environment;
 import org.springframework.core.env.Profiles;
+import org.springframework.web.filter.OncePerRequestFilter;
 import org.springframework.web.filter.ShallowEtagHeaderFilter;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -34,7 +40,7 @@ public class WebMvcConfig implements WebMvcConfigurer {
 
     public WebMvcConfig(
             AdminAuthInterceptor adminAuthInterceptor,
-            @Value("${app.cors.allowed-origins:https://el-intipalka.vercel.app,http://localhost:8080,http://127.0.0.1:8080,http://localhost:5500,http://127.0.0.1:5500}") String[] allowedOrigins,
+            @Value("${app.cors.allowed-origins:}") String[] allowedOrigins,
             Environment environment) {
         this.adminAuthInterceptor = adminAuthInterceptor;
         this.allowedOrigins = Arrays.stream(allowedOrigins)
@@ -98,6 +104,24 @@ public class WebMvcConfig implements WebMvcConfigurer {
         FilterRegistrationBean<ShallowEtagHeaderFilter> registration = new FilterRegistrationBean<>(
                 new ShallowEtagHeaderFilter());
         registration.addUrlPatterns("/api/v1/sync");
+        return registration;
+    }
+
+    @Bean
+    public FilterRegistrationBean<OncePerRequestFilter> securityHeadersFilter() {
+        FilterRegistrationBean<OncePerRequestFilter> registration = new FilterRegistrationBean<>(
+                new OncePerRequestFilter() {
+                    @Override
+                    protected void doFilterInternal(
+                            HttpServletRequest request,
+                            HttpServletResponse response,
+                            FilterChain filterChain) throws ServletException, IOException {
+                        response.setHeader("X-Content-Type-Options", "nosniff");
+                        response.setHeader("Cross-Origin-Resource-Policy", "cross-origin");
+                        filterChain.doFilter(request, response);
+                    }
+                });
+        registration.addUrlPatterns("/*");
         return registration;
     }
 }

@@ -232,6 +232,11 @@ class IntipalkaMvcTests {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.ok").value(false));
 
+        mockMvc.perform(post("/api/v1/platos/imagen")
+                .header("Authorization", "Bearer " + adminToken))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.ok").value(false));
+
         LocalDate proximoDomingo = LocalDate.now().with(TemporalAdjusters.next(DayOfWeek.SUNDAY));
         mockMvc.perform(post("/api/v1/reservaciones")
                 .contentType(MediaType.APPLICATION_JSON)
@@ -565,6 +570,8 @@ class IntipalkaMvcTests {
 
         mockMvc.perform(get("/api/v1/health"))
                 .andExpect(status().isOk())
+                .andExpect(header().string("X-Content-Type-Options", "nosniff"))
+                .andExpect(header().string("Cross-Origin-Resource-Policy", "cross-origin"))
                 .andExpect(jsonPath("$.data.conectado").value(true));
     }
 }

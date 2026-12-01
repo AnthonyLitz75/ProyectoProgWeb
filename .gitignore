@@ -33,6 +33,3 @@ reports/
 Thumbs.db
 
 AGENTS.md
-docs/
-tests/
-sonar-project.properties

@@ -7,17 +7,18 @@ import * as defaults from "./defaults.js";
 
 const { STORAGE_KEYS, SESSION_KEYS } = storage;
 
-const DEFAULT_BACKEND_ORIGIN =
-  window.location.port === "8080"
-    ? window.location.origin
-    : "http://localhost:8080";
-
 const IS_LOCAL =
   window.location.hostname === "localhost" ||
   window.location.hostname === "127.0.0.1";
 
+const LOCAL_API_BASE = `${
+  window.location.port === "8080"
+    ? window.location.origin
+    : "http://localhost:8080"
+}/api/v1`;
+
 export const API_BASE = IS_LOCAL
-  ? "http://localhost:8080/api/v1"
+  ? LOCAL_API_BASE
   : "https://proyectoprogweb.onrender.com/api/v1";
 
 let backendOnline = false;
